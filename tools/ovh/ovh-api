@@ -1,0 +1,270 @@
+#!/usr/bin/env bash
+# ovh-api — explore and call the OVHcloud API (v1 + v2)
+#
+#   Schemas : https://api.eu.ovhcloud.com/v1/__schemas/developer-hub-navigation.json
+#   Specs   : .../developer-hub-navigation/{section-path}.json?format=openapi3
+#   Calls   : Authorization: Bearer $OVH_TOKEN  (+ X-Schemas-Version on /v2)
+#
+# Config via environment:
+#   OVH_TOKEN         bearer token (else read from $OVH_TOKEN_FILE)
+#   OVH_TOKEN_FILE    default ~/.config/ovh/token
+#   OVH_API_BASE      default https://api.eu.ovhcloud.com  (ca/us: api.ca / api.us)
+#   OVH_SCHEMAS_VERSION  default 2026-06  (sent as X-Schemas-Version on v2 calls)
+#   OVH_API_CACHE     default ~/.cache/ovh-api
+
+set -euo pipefail
+
+BASE="${OVH_API_BASE:-https://api.eu.ovhcloud.com}"
+SCHEMAS_VERSION="${OVH_SCHEMAS_VERSION:-2026-06}"
+CACHE="${OVH_API_CACHE:-$HOME/.cache/ovh-api}"
+TOKEN_FILE="${OVH_TOKEN_FILE:-$HOME/.config/ovh/token}"
+UA="ovh-api-cli/1.0"
+
+die() { printf 'ovh-api: %s\n' "$*" >&2; exit 1; }
+need() { command -v "$1" >/dev/null || die "missing dependency: $1"; }
+need curl; need jq
+
+API_V=1          # 1 or 2, set by -2/--v2
+REFRESH=0
+RAW=0
+
+# ---------------------------------------------------------------- token ----
+token() {
+  if [ -n "${OVH_TOKEN:-}" ]; then printf '%s' "$OVH_TOKEN"; return; fi
+  if [ -r "$TOKEN_FILE" ]; then tr -d ' \t\r\n' < "$TOKEN_FILE"; return; fi
+  die "no token found. Export OVH_TOKEN, or write it to $TOKEN_FILE (chmod 600).
+     Create one at https://www.ovh.com/manager -> Identity & Access Management -> Personal access tokens
+     (or https://eu.api.ovh.com/createToken/ for legacy app keys)."
+}
+
+# --------------------------------------------------------------- schemas ---
+nav_file() { printf '%s/nav-v%s.json' "$CACHE" "$1"; }
+
+fetch_nav() {
+  local v="$1" f; f="$(nav_file "$v")"
+  mkdir -p "$CACHE"
+  if [ "$REFRESH" = 1 ] || [ ! -s "$f" ]; then
+    curl -fsS -A "$UA" "$BASE/v$v/__schemas/developer-hub-navigation.json" -o "$f.tmp" \
+      || die "could not fetch the v$v navigation schema"
+    jq -e '.navigation|type=="array"' "$f.tmp" >/dev/null || die "unexpected navigation payload"
+    mv "$f.tmp" "$f"
+  fi
+  printf '%s' "$f"
+}
+
+# flat list: "<ops>\t<state>\t<path>\t<name>"
+flatten() {
+  jq -r 'def walk($p): .[] | ($p + .slug) as $q
+           | "\(.operationCount)\t\(.state)\t\($q)\t\(.name)",
+             (if (.children|length) > 0 then (.children|walk($q + "/")) else empty end);
+         .navigation | walk("")' "$1"
+}
+
+spec_file() { printf '%s/spec-v%s/%s.json' "$CACHE" "$API_V" "$1"; }
+
+fetch_spec() {
+  local path="$1" f; f="$(spec_file "$path")"
+  mkdir -p "$(dirname "$f")"
+  if [ "$REFRESH" = 1 ] || [ ! -s "$f" ]; then
+    curl -fsS -A "$UA" \
+      "$BASE/v$API_V/__schemas/developer-hub-navigation/$path.json?format=openapi3" -o "$f.tmp" \
+      || die "no OpenAPI 3 spec for section '$path' (v$API_V) — check 'ovh-api sections'"
+    mv "$f.tmp" "$f"
+  fi
+  printf '%s' "$f"
+}
+
+# ------------------------------------------------------------- commands ----
+cmd_sections() {
+  local f; f="$(fetch_nav "$API_V")"
+  if [ $# -gt 0 ]; then
+    flatten "$f" | grep -i -- "$1" || true
+  else
+    flatten "$f"
+  fi
+}
+
+cmd_spec() {
+  [ $# -ge 1 ] || die "usage: ovh-api spec [-2] <section-path>"
+  cat "$(fetch_spec "${1%/}")"
+}
+
+cmd_ops() {
+  [ $# -ge 1 ] || die "usage: ovh-api ops [-2] <section-path>"
+  jq -r '.paths | to_entries[] as $p | $p.value | to_entries[]
+         | select(.key | test("^(get|post|put|patch|delete|head)$"))
+         | "\(.key|ascii_upcase)\t\($p.key)\t\(.value.summary // .value.operationId // "")"' \
+    "$(fetch_spec "${1%/}")" | sort -k2,2 -k1,1
+}
+
+cmd_index() {
+  local f out tmp; f="$(fetch_nav "$API_V")"
+  out="$CACHE/index-v$API_V.tsv"
+  mkdir -p "$CACHE"
+  # unique per run: two concurrent index runs must not clobber one another
+  tmp="$out.$$.tmp"
+  # guard the expansion: $tmp is function-local, so at script exit the trap
+  # would evaluate it out of scope and trip `set -u`.
+  trap 'rm -f -- "${tmp:-}"' EXIT
+  : > "$tmp"
+  local total done_n=0
+  total="$(flatten "$f" | awk -F'\t' '$1>0' | wc -l | tr -d ' ')"
+  printf 'Indexing %s v%s sections with operations...\n' "$total" "$API_V" >&2
+  while IFS=$'\t' read -r ops state path name; do
+    [ "$ops" -gt 0 ] || continue
+    done_n=$((done_n + 1))
+    printf '\r  [%s/%s] %s\033[K' "$done_n" "$total" "$path" >&2
+    local sf
+    if ! sf="$(fetch_spec "$path" 2>/dev/null)"; then continue; fi
+    jq -r --arg sec "$path" --arg state "$state" '
+      .paths | to_entries[] as $p | $p.value | to_entries[]
+      | select(.key | test("^(get|post|put|patch|delete|head)$"))
+      | [ (.key|ascii_upcase), $p.key, $sec, $state, (.value.summary // .value.operationId // "") ]
+      | @tsv' "$sf" >> "$tmp" 2>/dev/null || true
+  done < <(flatten "$f")
+  printf '\n' >&2
+  sort -u "$tmp" > "$out.$$.sorted" && mv "$out.$$.sorted" "$out" && rm -f "$tmp"
+  printf 'Wrote %s operations to %s\n' "$(wc -l < "$out" | tr -d ' ')" "$out" >&2
+}
+
+cmd_find() {
+  [ $# -ge 1 ] || die "usage: ovh-api find <regex>   (run 'ovh-api index' first)"
+  local any=0 v
+  for v in 1 2; do
+    local idx="$CACHE/index-v$v.tsv"
+    [ -s "$idx" ] || continue
+    any=1
+    # one operation can appear in several sections (sections are views, not a
+    # partition), so group by method+path and list the sections underneath.
+    awk -F'\t' -v v="$v" -v re="$1" 'BEGIN{IGNORECASE=1}
+      ($1 " " $2 " " $3 " " $5) ~ re {
+        k = $1 FS $2
+        if (!(k in seen)) { seen[k]=1; order[++n]=k; meth[k]=$1; pth[k]=$2; sum[k]=$5 }
+        if (!((k FS $3) in sec_seen)) {
+          sec_seen[k FS $3]=1
+          secs[k] = (secs[k]=="" ? $3 : secs[k] ", " $3)
+          nsec[k]++
+        }
+      }
+      END {
+        for (i=1; i<=n; i++) {
+          k=order[i]
+          printf "v%s  %-6s %-48s %s\n", v, meth[k], pth[k], sum[k]
+          printf "        %s\n", secs[k]
+        }
+      }' "$idx"
+  done
+  [ "$any" = 1 ] || die "no index yet — run: ovh-api index && ovh-api -2 index"
+}
+
+cmd_call() {
+  local method="$1"; shift
+  [ $# -ge 1 ] || die "usage: ovh-api $(echo "$method" | tr '[:upper:]' '[:lower:]') [-2] <path> [json-body]"
+  local path="$1"; shift
+  case "$path" in /*) ;; *) path="/$path" ;; esac
+  local url="$BASE/v$API_V$path"
+  # resolve the token first: token() runs in a subshell, so its die() cannot
+  # abort this script on its own.
+  local tok
+  tok="$(token)" || exit 2
+  [ -n "$tok" ] || die "empty token"
+  local -a args=(-sS -X "$method" -A "$UA"
+                 -H "Authorization: Bearer $tok"
+                 -H "Accept: application/json")
+  [ "$API_V" = 2 ] && args+=(-H "X-Schemas-Version: $SCHEMAS_VERSION")
+  if [ $# -ge 1 ] && [ -n "$1" ]; then
+    jq -e . >/dev/null 2>&1 <<<"$1" || die "body is not valid JSON"
+    args+=(-H "Content-Type: application/json" --data-binary "$1")
+  fi
+  local body status
+  body="$(curl "${args[@]}" -w $'\n%{http_code}' "$url")" || die "request failed: $method $url"
+  status="${body##*$'\n'}"
+  body="${body%$'\n'*}"
+  if [ "$RAW" = 1 ] || ! jq -e . >/dev/null 2>&1 <<<"$body"; then
+    printf '%s\n' "$body"
+  else
+    jq . <<<"$body"
+  fi
+  case "$status" in
+    2*) ;;
+    401|403) printf 'HTTP %s — token missing, expired, or lacking the right IAM scope\n' "$status" >&2; return 1 ;;
+    *) printf 'HTTP %s\n' "$status" >&2; return 1 ;;
+  esac
+}
+
+cmd_whoami() {
+  printf 'base            %s\n' "$BASE"
+  printf 'schemas version %s (v2 calls)\n' "$SCHEMAS_VERSION"
+  printf 'cache           %s\n' "$CACHE"
+  if [ -n "${OVH_TOKEN:-}" ]; then printf 'token           $OVH_TOKEN (%s chars)\n' "${#OVH_TOKEN}"
+  elif [ -r "$TOKEN_FILE" ]; then printf 'token           %s\n' "$TOKEN_FILE"
+  else printf 'token           NOT CONFIGURED\n'; fi
+  printf '\nGET /v1/me:\n'
+  API_V=1 cmd_call GET /me | jq -r '{nichandle, email, firstname, name, country, currency: .currency.code}' 2>/dev/null \
+    || true
+}
+
+usage() {
+  cat <<'USAGE'
+ovh-api — explore and call the OVHcloud API
+
+  Discovery
+    ovh-api sections [-2] [pattern]     list API sections (ops, state, path, name)
+    ovh-api ops [-2] <section-path>     list a section's operations
+    ovh-api spec [-2] <section-path>    print a section's OpenAPI 3 document
+    ovh-api index [-2]                  cache every section spec, build an op index
+    ovh-api find <regex>                search the index (both versions)
+
+  Calls                                 (-2 => /v2 + X-Schemas-Version)
+    ovh-api get [-2] <path>
+    ovh-api post|put|patch|delete [-2] <path> ['{"json":"body"}']
+    ovh-api whoami                      show config and GET /me
+
+  Flags
+    -2, --v2      target API v2
+    -r, --raw     do not pretty-print the response
+    -R, --refresh re-download cached schemas
+
+  Examples
+    ovh-api sections dns
+    ovh-api ops dns/public-zones/records
+    ovh-api get /domain/zone
+    ovh-api get /domain/zone/example.com/record
+    ovh-api -2 get /iam/policy
+    ovh-api find 'wordpress'
+USAGE
+}
+
+# ----------------------------------------------------------------- main ----
+ARGS=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -2|--v2)      API_V=2 ;;
+    -1|--v1)      API_V=1 ;;
+    -r|--raw)     RAW=1 ;;
+    -R|--refresh) REFRESH=1 ;;
+    -h|--help)    usage; exit 0 ;;
+    --)           shift; ARGS+=("$@"); break ;;
+    *)            ARGS+=("$1") ;;
+  esac
+  shift
+done
+set -- ${ARGS[@]+"${ARGS[@]}"}
+[ $# -ge 1 ] || { usage; exit 1; }
+
+sub="$1"; shift
+case "$sub" in
+  sections|list)            cmd_sections "$@" ;;
+  ops|operations)           cmd_ops "$@" ;;
+  spec|schema)              cmd_spec "$@" ;;
+  index)                    cmd_index "$@" ;;
+  find|search)              cmd_find "$@" ;;
+  get|GET)                  cmd_call GET "$@" ;;
+  post|POST)                cmd_call POST "$@" ;;
+  put|PUT)                  cmd_call PUT "$@" ;;
+  patch|PATCH)              cmd_call PATCH "$@" ;;
+  delete|DELETE|del)        cmd_call DELETE "$@" ;;
+  whoami|doctor)            cmd_whoami ;;
+  help)                     usage ;;
+  *)                        die "unknown command '$sub' (try: ovh-api --help)" ;;
+esac
