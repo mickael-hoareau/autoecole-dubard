@@ -69,7 +69,7 @@ export default async function HomePage() {
 
       <main id="main">
         {/* HERO */}
-        <section className="hero section" id="hero" aria-label="Présentation">
+        <section className="hero" id="hero" aria-label="Présentation">
           <div className="hero__bg">
             <Image
               src="/photos/facade-saint-louis.jpg"
@@ -83,73 +83,58 @@ export default async function HomePage() {
           <div className="container">
               <div className="hero__content">
                 <div className="hero__eyebrow">
-                  <span>Nouveau</span>
-                  <p>Un parcours complet, du code à la conduite.</p>
+                  <span>Inscriptions ouvertes — Janvier 2027</span>
                 </div>
                 <h1 className="hero__title">
-                  Ton permis,{" "}
-                  <span className="hero__highlight">structuré pour réussir.</span>
+                  Ton permis,<br />
+                  <span className="hero__highlight">structuré</span> pour réussir.
                 </h1>
                 <p className="hero__text">
-                  Auto-école Dubard combine stage code structuré, heures sur
-                  simulateur et programme pratique progressif pour te rendre
-                  autonome, confiant(e) et prêt(e) pour l'examen.
+                  Stage code intensif, simulateur de conduite et accompagnement
+                  personnalisé. On te prépare vraiment, pas juste sur le papier.
                 </p>
                 <div className="hero__ctas">
                   <a href="#contact" className="btn btn--primary">
-                    Réserver un appel découverte
+                    Réserver un appel découverte →
                   </a>
                   <a href="#code" className="btn btn--ghost">
                     Découvrir le Code Challenge
                   </a>
                 </div>
-                <div className="hero__meta">
-                  <div className="hero__meta-item">
-                    <span>2 semaines</span>
-                    Stage code intensif accompagné.
-                  </div>
-                  <div className="hero__meta-item">
-                    <span>Simulateur</span>
-                    4 h (manuelle) ou 2 h (automatique) pour acquérir les bases.
-                  </div>
-                  <div className="hero__meta-item">
-                    <span>Programme structuré</span>
-                    Un parcours progressif, du code à l'examen.
-                  </div>
-                </div>
               </div>
+          </div>
+          <div className="hero__scroll" aria-hidden="true">
+            <div className="hero__scroll-line" />
           </div>
         </section>
 
         {/* QUEL PARCOURS POUR TOI ? */}
-        <section className="section section--white section--compact" id="parcours" aria-label="Trouver ton parcours">
+        <section className="section section--white" id="parcours" aria-label="Trouver ton parcours">
           <div className="container">
             <ScrollReveal className="section__heading">
-              <h2 className="section__title">Quel parcours pour toi ?</h2>
+              <h2 className="section__title">Chaque situation est différente.<br />On t&apos;oriente vers la bonne formule.</h2>
               <p className="section__subtitle">
-                Chaque situation est différente. Dis-nous où tu en es, on t'oriente vers la bonne formule.
+                Dis-nous où tu en es, on s&apos;occupe du reste. Pas de surprises, pas de petites lignes.
               </p>
             </ScrollReveal>
 
             <ScrollReveal className="pathways" stagger={150}>
               <a href="#accompagnee" className="pathway">
-                <span className="pathway__age">Dès 15 ans</span>
-                <h3 className="pathway__title">Tu veux commencer tôt</h3>
+                <span className="pathway__age">15+</span>
+                <h3 className="pathway__title">Tu veux anticiper avec la conduite accompagnée</h3>
                 <p className="pathway__text">
-                  La conduite accompagnée (AAC) te permet de gagner en expérience avec un adulte,
-                  sur une longue période, avant de passer l'examen à 17 ans.
+                  Commence tôt, roule avec tes parents, et arrive confiant le jour de l&apos;examen.
                 </p>
                 <span className="pathway__cta">
-                  Voir la conduite accompagnée <span>→</span>
+                  Voir le parcours AAC <span>→</span>
                 </span>
               </a>
 
               <a href="#permis-b" className="pathway">
-                <span className="pathway__age">17 ans et +</span>
+                <span className="pathway__age">17+</span>
                 <h3 className="pathway__title">Tu veux passer ton permis</h3>
                 <p className="pathway__text">
-                  Formation complète : stage code structuré, heures simulateur, puis conduite progressive
-                  en boîte manuelle ou automatique.
+                  Code + conduite dans un parcours structuré. On te dit exactement où tu en es à chaque étape.
                 </p>
                 <span className="pathway__cta">
                   Voir le programme Permis B <span>→</span>
@@ -157,11 +142,10 @@ export default async function HomePage() {
               </a>
 
               <a href="#code" className="pathway">
-                <span className="pathway__age">Tous âges</span>
-                <h3 className="pathway__title">Tu veux d'abord réussir le code</h3>
+                <span className="pathway__age">Code</span>
+                <h3 className="pathway__title">Tu veux d&apos;abord réussir le code</h3>
                 <p className="pathway__text">
-                  Le Code Challenge est un stage intensif de 2 semaines, encadré et structuré,
-                  pour préparer l'examen du code efficacement.
+                  Stage intensif sur 2 semaines. 38 heures en salle, encadré, corrigé et guidé.
                 </p>
                 <span className="pathway__cta">
                   Découvrir le Code Challenge <span>→</span>
@@ -172,7 +156,7 @@ export default async function HomePage() {
         </section>
 
         {/* CODE CHALLENGE */}
-        <section className="section section--white" id="code" aria-label="Code Challenge">
+        <section className="section section--dark section--generous" id="code" aria-label="Code Challenge">
           <div className="container">
             <ScrollReveal className="section__heading">
               <h2 className="section__title">
@@ -421,7 +405,7 @@ export default async function HomePage() {
   </div>
 </section>
 {/* SIMULATEUR DE CONDUITE */}
-<section className="section section--light section--compact" id="simulateur" aria-label="Simulateur de conduite">
+<section className="section section--dark" id="simulateur" aria-label="Simulateur de conduite">
   <div className="container">
     <div className="section__heading fade-in">
       <h2 className="section__title">Un simulateur pour te tromper ici, pas sur la route.</h2>

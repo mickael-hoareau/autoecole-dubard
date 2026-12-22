@@ -8,16 +8,10 @@ export function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      // Dès qu'on dépasse ~20px, on active le mode "shrink"
-      if (window.scrollY > 20) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+      setScrolled(window.scrollY > window.innerHeight * 0.6);
     };
 
-    window.addEventListener("scroll", handleScroll);
-    // Appel initial au cas où la page est déjà scrollée
+    window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
 
     return () => window.removeEventListener("scroll", handleScroll);
