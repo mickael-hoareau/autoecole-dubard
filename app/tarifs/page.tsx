@@ -154,17 +154,17 @@ export default function Tarifs() {
                   <tr>
                     <td>Rendez-vous préalable</td>
                     <td>2 heures</td>
-                    <td><strong>90,00 €</strong></td>
+                    <td><strong>100,00 €</strong></td>
                   </tr>
                   <tr>
                     <td>1er rendez-vous pédagogique</td>
                     <td>3 heures</td>
-                    <td><strong>120,00 €</strong></td>
+                    <td><strong>130,00 €</strong></td>
                   </tr>
                   <tr>
                     <td>2e rendez-vous pédagogique</td>
                     <td>3 heures</td>
-                    <td><strong>120,00 €</strong></td>
+                    <td><strong>130,00 €</strong></td>
                   </tr>
                   <tr>
                     <td>Accompagnement pratique (manuelle / automatique)</td>
@@ -261,7 +261,7 @@ export default function Tarifs() {
               <div className="card">
                 <div className="card__eyebrow">Option</div>
                 <div className="card__title">Conduite supervisée</div>
-                <div className="tarifs__price">90 €<span> TTC</span></div>
+                <div className="tarifs__price">100 €<span> TTC</span></div>
                 <p className="card__text">
                   À ajouter à un forfait Pratique Manuelle. Inclut le rendez-vous
                   préalable de 2 heures.
