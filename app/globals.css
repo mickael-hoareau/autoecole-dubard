@@ -377,26 +377,6 @@
   text-transform: uppercase;
 }
 
-/* CONTACT DANS LE HEADER (DESKTOP) */
-.header__contact {
-  display: flex;
-  gap: var(--space-md);
-  align-items: center;
-}
-
-.header__contact-link {
-  font-size: var(--text-sm);
-  color: var(--color-text);
-  text-decoration: none;
-  opacity: 0.85;
-  transition: opacity 0.25s ease;
-  white-space: nowrap;
-}
-
-.header__contact-link:hover {
-  opacity: 1;
-}
-
 /* Par défaut : les liens de contact mobile sont cachés */
 .nav__mobile-contact {
   display: none;
@@ -577,13 +557,6 @@
       border: 1px solid rgba(191, 219, 254, 0.9);
     }
 
-    .tag__dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: var(--color-primary-hover);
-    }
-
     /* =========================
        HERO
        ========================== */
@@ -742,24 +715,6 @@
       background: rgba(255, 255, 255, 0.12);
     }
 
-    .hero__meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-xl);
-      font-size: var(--text-sm);
-      color: var(--color-muted);
-      padding-top: var(--space-lg);
-      border-top: 1px solid rgba(148, 163, 184, 0.12);
-      animation: heroFadeUp 0.8s var(--ease-out-expo) 1s both;
-    }
-
-    .hero__meta-item span {
-      display: block;
-      font-weight: 600;
-      color: #e2e8f0;
-      font-size: var(--text-base);
-    }
-
     /* Scroll indicator */
     .hero__scroll {
       position: absolute;
@@ -863,14 +818,6 @@
       color: #93c5fd;
     }
 
-    .section--dark .benefit strong {
-      color: #fff;
-    }
-
-    .section--dark .benefit span {
-      color: var(--color-muted);
-    }
-
     .section--dark .compare__label {
       color: #93c5fd;
     }
@@ -893,25 +840,6 @@
 
     .section--dark .compare__option .card__list li {
       color: var(--color-muted);
-    }
-
-    .benefits {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--space-xl);
-    }
-
-    .benefit strong {
-      display: block;
-      font-size: var(--text-base);
-      font-weight: 600;
-      margin-bottom: var(--space-2xs);
-    }
-
-    .benefit span {
-      color: var(--color-muted);
-      font-size: var(--text-sm);
-      line-height: var(--leading-normal);
     }
 
     .card__eyebrow {
@@ -995,29 +923,6 @@
     /* =========================
        TÉMOIGNAGES / STATISTIQUES
        ========================== */
-
-    .stats-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-lg);
-      margin-top: var(--space-xl);
-    }
-
-    .stat-pill {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 999px;
-      padding: var(--space-xs) var(--space-md);
-      font-size: var(--text-sm);
-      display: inline-flex;
-      align-items: baseline;
-      gap: var(--space-2xs);
-    }
-
-    .stat-pill strong {
-      font-size: var(--text-base);
-      color: var(--color-bg-alt);
-    }
 
     .testimonials {
       display: grid;
@@ -1640,49 +1545,6 @@
        PÉDAGOGIE / PILIERS
        ========================== */
 
-    .pillars {
-      display: grid;
-      gap: var(--space-lg);
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .pillar {
-      background: #020617;
-      border-radius: var(--radius-lg);
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      padding: var(--space-lg);
-      font-size: var(--text-base);
-    }
-
-    .pillar__title {
-      font-size: var(--text-lg);
-      font-weight: 600;
-      line-height: var(--leading-snug);
-      margin-bottom: var(--space-2xs);
-    }
-
-    .pillar__tag {
-      font-size: var(--text-xs);
-      color: #93c5fd;
-      text-transform: uppercase;
-      letter-spacing: var(--tracking-wide);
-      margin-bottom: var(--space-sm);
-    }
-
-    .pillar:nth-child(2) .pillar__tag {
-      color: #f9a08c;
-    }
-
-    .pillar:nth-child(3) .pillar__tag {
-      color: #86efac;
-    }
-
-    .pillar__text {
-      color: var(--color-border-muted);
-      font-size: var(--text-sm);
-      line-height: var(--leading-relaxed);
-    }
-
     /* =========================
        PHOTOS
        ========================== */
@@ -1703,18 +1565,6 @@
       max-height: 480px;
       display: block;
       object-fit: cover;
-    }
-
-    .simulateur-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--space-2xl);
-      align-items: start;
-    }
-
-    .simulateur-layout__photo {
-      border-radius: var(--radius-lg);
-      overflow: hidden;
     }
 
     .eleves-reussite {
@@ -1740,10 +1590,6 @@
     }
 
     @media (max-width: 768px) {
-      .simulateur-layout {
-        grid-template-columns: 1fr;
-      }
-
       .eleves-reussite {
         gap: var(--space-md);
       }
@@ -1938,10 +1784,6 @@
       animation: fadeInUp 0.5s var(--ease-out-quart) forwards;
     }
 
-    .fade-in--slow {
-      animation-duration: 0.7s;
-    }
-
     .fade-in--delayed {
       animation-delay: 0.15s;
     }
@@ -1995,11 +1837,6 @@
       animation: heroReveal 0.6s var(--ease-out-expo) 0.6s forwards;
     }
 
-    .hero__content .hero__meta {
-      opacity: 0;
-      animation: heroFade 0.8s var(--ease-out-quart) 0.8s forwards;
-    }
-
     @keyframes heroReveal {
       from {
         opacity: 0;
@@ -2022,7 +1859,6 @@
       }
 
       .fade-in,
-      .fade-in--slow,
       .fade-in--delayed {
         animation: none;
         opacity: 1;
@@ -2038,8 +1874,7 @@
       .hero__content .hero__eyebrow,
       .hero__content .hero__title,
       .hero__content .hero__text,
-      .hero__content .hero__ctas,
-      .hero__content .hero__meta {
+      .hero__content .hero__ctas {
         opacity: 1;
         transform: none;
         animation: none;
@@ -2192,10 +2027,6 @@
         font-size: var(--text-sm);
       }
 
-      .hero__meta {
-        display: none;
-      }
-
       .hero__ctas {
         flex-direction: column;
         gap: var(--space-sm);
@@ -2220,15 +2051,6 @@
 
       .grid--2,
       .grid--3 {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .benefits {
-        grid-template-columns: minmax(0, 1fr);
-        gap: var(--space-lg);
-      }
-
-      .pillars {
         grid-template-columns: minmax(0, 1fr);
       }
 
@@ -2285,12 +2107,6 @@
         flex-direction: column;
         align-items: flex-start;
       }
-        /* Sur mobile : on cache le contact du header
-     et on affiche les liens de contact dans le menu */
-  .header__contact {
-    display: none;
-  }
-
   .nav__mobile-contact {
     display: flex;
     flex-direction: column;
@@ -2752,13 +2568,6 @@
       color: var(--color-muted);
     }
 
-    .code-stats__sub {
-      font-size: var(--text-xs);
-      color: var(--color-muted);
-      font-style: italic;
-      margin-top: var(--space-2xs);
-    }
-
     .horaires__title {
       font-size: var(--text-xl);
       font-weight: 700;
@@ -2899,36 +2708,6 @@
 
       .horaires__grid {
         grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    /* =========================
-       FEATURE SPLIT (boîte auto)
-       ========================== */
-
-    .feature-split {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: var(--space-xl);
-      align-items: start;
-    }
-
-    .feature-split__main {
-      background: var(--color-surface);
-      border-radius: var(--radius-lg);
-      padding: var(--space-xl);
-    }
-
-    .feature-split__aside {
-      background: var(--color-bg-alt);
-      border-radius: var(--radius-lg);
-      padding: var(--space-xl);
-      border: 1px solid rgba(148, 163, 184, 0.15);
-    }
-
-    @media (max-width: 768px) {
-      .feature-split {
-        grid-template-columns: 1fr;
       }
     }
 
@@ -3087,206 +2866,6 @@
       padding: var(--space-xl);
       box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
       border: 1px solid rgba(148, 163, 184, 0.15);
-    }
-
-    .qualiopi__badge {
-      display: flex;
-      align-items: center;
-      gap: var(--space-lg);
-      margin-bottom: var(--space-xl);
-      padding-bottom: var(--space-lg);
-      border-bottom: 1px solid var(--color-border-light);
-    }
-
-    .qualiopi__mark {
-      width: 56px;
-      height: 56px;
-      border-radius: var(--radius-md);
-      background: var(--color-primary-hover);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .qualiopi__mark-q {
-      font-size: 1.6rem;
-      font-weight: 700;
-      color: var(--color-bg-alt);
-      line-height: 1;
-    }
-
-    .qualiopi__title {
-      font-size: var(--text-xl);
-      font-weight: 700;
-      color: var(--color-text);
-      margin-bottom: var(--space-2xs);
-    }
-
-    .qualiopi__subtitle {
-      font-size: var(--text-sm);
-      color: var(--color-muted);
-      line-height: 1.4;
-    }
-
-    .qualiopi__details {
-      display: grid;
-      gap: var(--space-sm);
-      margin-bottom: var(--space-xl);
-    }
-
-    .qualiopi__detail {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: var(--space-md);
-      font-size: var(--text-base);
-      padding-bottom: var(--space-xs);
-      border-bottom: 1px solid var(--color-surface);
-    }
-
-    .qualiopi__detail:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .qualiopi__detail-label {
-      color: var(--color-muted);
-      font-size: var(--text-xs);
-      text-transform: uppercase;
-      letter-spacing: var(--tracking-wide);
-      font-weight: 500;
-      flex-shrink: 0;
-    }
-
-    .qualiopi__detail-value {
-      color: var(--color-text);
-      font-weight: 500;
-      text-align: right;
-    }
-
-    .qualiopi__actions {
-      display: flex;
-      gap: var(--space-sm);
-      margin-bottom: var(--space-lg);
-    }
-
-    .qualiopi__note {
-      font-size: var(--text-xs);
-      color: var(--color-muted);
-      line-height: 1.55;
-      font-style: italic;
-    }
-
-    @media (max-width: 768px) {
-      .qualiopi {
-        padding: var(--space-lg);
-      }
-
-      .qualiopi__detail {
-        flex-direction: column;
-        gap: var(--space-2xs);
-      }
-
-      .qualiopi__detail-value {
-        text-align: left;
-      }
-
-      .qualiopi__actions {
-        flex-direction: column;
-      }
-
-      .qualiopi__actions .btn {
-        text-align: center;
-        justify-content: center;
-      }
-    }
-
-    /* =========================
-       RÉSULTATS (Indicateurs Qualiopi)
-       ========================== */
-
-    .resultats__period {
-      font-size: var(--text-sm);
-      color: var(--color-muted);
-      margin-bottom: var(--space-lg);
-      padding: var(--space-xs) var(--space-sm);
-      background: rgba(37, 99, 235, 0.06);
-      border-radius: 999px;
-      display: inline-block;
-      border: 1px solid rgba(191, 219, 254, 0.5);
-    }
-
-    .resultats__grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-lg);
-      margin-bottom: var(--space-2xl);
-    }
-
-    .resultats__card {
-      background: var(--color-bg-alt);
-      border-radius: var(--radius-md);
-      padding: var(--space-lg);
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-      border: 1px solid rgba(148, 163, 184, 0.12);
-      text-align: center;
-    }
-
-    .resultats__value {
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--color-primary-hover);
-      line-height: 1.1;
-      margin-bottom: var(--space-xs);
-    }
-
-    .resultats__card:last-child .resultats__value {
-      color: var(--color-warm);
-    }
-
-    .resultats__label {
-      font-size: var(--text-sm);
-      color: var(--color-muted);
-      line-height: var(--leading-snug);
-    }
-
-    .resultats__label span {
-      display: block;
-      font-size: var(--text-xs);
-      color: var(--color-muted);
-      margin-top: var(--space-2xs);
-    }
-
-    .resultats__details {
-      margin-top: var(--space-md);
-    }
-
-    .resultats__details h3 {
-      font-size: var(--text-lg);
-      font-weight: 600;
-      margin-bottom: var(--space-md);
-      color: var(--color-text);
-    }
-
-    .resultats__note {
-      font-size: var(--text-xs);
-      color: var(--color-muted);
-      margin-top: var(--space-md);
-      line-height: 1.5;
-      font-style: italic;
-    }
-
-    @media (max-width: 768px) {
-      .resultats__grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 480px) {
-      .resultats__grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
     }
 
     /* =========================
