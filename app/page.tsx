@@ -300,26 +300,6 @@ export default async function HomePage() {
                 <h4>Prochaines sessions</h4>
                 <div className="horaires__session-list">
                   <div className="horaires__session">
-                    <span className="horaires__session-date">04 – 15 mai 2026</span>
-                    <span className="horaires__session-status horaires__session-status--termine">Terminé</span>
-                  </div>
-                  <div className="horaires__session">
-                    <span className="horaires__session-date">13 – 24 juillet 2026</span>
-                    <span className="horaires__session-status horaires__session-status--complet">Complet</span>
-                  </div>
-                  <div className="horaires__session">
-                    <span className="horaires__session-date">03 – 14 août 2026</span>
-                    <span className="horaires__session-status horaires__session-status--complet">Complet</span>
-                  </div>
-                  <div className="horaires__session">
-                    <span className="horaires__session-date">14 – 25 septembre 2026</span>
-                    <span className="horaires__session-status horaires__session-status--termine">Terminé</span>
-                  </div>
-                  <div className="horaires__session">
-                    <span className="horaires__session-date">12 – 23 octobre 2026</span>
-                    <span className="horaires__session-status horaires__session-status--termine">Terminé</span>
-                  </div>
-                  <div className="horaires__session">
                     <span className="horaires__session-date">04 – 15 janvier 2027</span>
                     <span className="horaires__session-status">Places disponibles</span>
                   </div>
