@@ -160,12 +160,10 @@ export default async function HomePage() {
           <div className="container">
             <ScrollReveal className="section__heading">
               <h2 className="section__title">
-                Le Code Challenge : 2 semaines pour poser des bases solides.
+                Le Code Challenge : 2 semaines pour décrocher ton code.
               </h2>
               <p className="section__subtitle">
-                Un stage structuré, encadré, avec une progression jour après
-                jour. Tu ne révises plus seul devant ton écran : tu es
-                accompagné(e), corrigé(e) et guidé(e) à chaque étape.
+                Stage intensif encadré. Cours en salle, entraînements ciblés, corrections en direct. Tu ne révises plus seul : on te guide jusqu&apos;à l&apos;examen.
               </p>
             </ScrollReveal>
             <ScrollReveal className="photo-banner">
@@ -178,71 +176,12 @@ export default async function HomePage() {
                 className="photo-banner__img"
               />
             </ScrollReveal>
-            <div className="grid grid--2">
-              <ScrollReveal className="card--soft">
-                <div className="card__eyebrow">Stage encadré</div>
-                <h3 className="card__title">
-                  Un rythme calé sur ta réussite, pas sur le hasard.
-                </h3>
-                <p className="card__text">
-                  Chaque demi-journée alterne rappels de cours, entraînements
-                  ciblés, corrections et réponses à tes questions. L'objectif :
-                  que tu comprennes, pas que tu apprennes par cœur.
-                </p>
-                <ul className="card__list">
-                  <li>Planning sur 8 jours encadrés, répartis en thèmes clairs.</li>
-                  <li>
-                    Explications en direct sur les pièges et subtilités.
-                  </li>
-                  <li>
-                    Méthodes pour gérer le stress et la concentration le jour J.
-                  </li>
-                </ul>
-                <p className="card__meta">
-                  Prochaine session : <strong>4 au 15 janvier 2027</strong> –
-                  places disponibles, nombre limité par groupe.
-                </p>
-              </ScrollReveal>
-              <ScrollReveal className="card" stagger={150}>
-                <div className="card__eyebrow">Apprentissage actif</div>
-                <h3 className="card__title">
-                  Des outils numériques pour travailler comme tu révises
-                  vraiment.
-                </h3>
-                <p className="card__text">
-                  Plateformes en ligne, séries d'examens, statistiques de
-                  progression : tu vois exactement où tu en es et sur quels
-                  thèmes te concentrer pour progresser de façon ciblée sur les
-                  points clés du code.
-                </p>
-                <ul className="card__list">
-                  <li>
-                    Accès illimité à une plateforme d'entraînement pendant la
-                    formation.
-                  </li>
-                  <li>
-                    Suivi de tes résultats par thème (priorisation des points
-                    faibles).
-                  </li>
-                  <li>
-                    Conseils pour continuer à t'entraîner chez toi entre les
-                    sessions.
-                  </li>
-                </ul>
-                <a href="#contact" className="card__cta">
-                  S'inscrire à une prochaine session
-                  <span>→</span>
-                </a>
-              </ScrollReveal>
-            </div>
 
-            {/* Code Challenge en chiffres */}
             <ScrollReveal className="code-stats">
-              <h3 className="horaires__title">Le Code Challenge en chiffres · 2026</h3>
               <div className="code-stats__grid">
                 <div className="code-stats__card">
                   <div className="code-stats__value"><CountUp end={8} duration={800} /></div>
-                  <div className="code-stats__label">stages organisés</div>
+                  <div className="code-stats__label">stages en 2026</div>
                 </div>
                 <div className="code-stats__card">
                   <div className="code-stats__value"><CountUp end={216} duration={1200} /></div>
@@ -255,69 +194,31 @@ export default async function HomePage() {
               </div>
             </ScrollReveal>
 
-            {/* Horaires Code Challenge */}
-            <div className="horaires fade-in" id="horaires">
-              <h3 className="horaires__title">Horaires et sessions</h3>
-              <p className="horaires__subtitle">
-                Stage intensif sur 2 semaines.
-                Nombre de places limité par session pour un accompagnement de qualité.
+            <ScrollReveal className="code-next-session">
+              <p className="code-next-session__text">
+                Prochaine session : <strong>4 au 15 janvier 2027</strong> — places limitées.
               </p>
-              <div className="horaires__grid">
-                <div className="horaires__slot">
-                  <div className="horaires__day">Lundi, mardi, mercredi et vendredi</div>
-                  <div className="horaires__time">9h00 – 12h00</div>
-                  <div className="horaires__desc">Cours théoriques en salle + entraînements</div>
-                </div>
-                <div className="horaires__slot">
-                  <div className="horaires__day">Lundi, mardi, mercredi et vendredi</div>
-                  <div className="horaires__time">13h00 – 15h00</div>
-                  <div className="horaires__desc">Séries de tests + corrections + examens blancs</div>
-                </div>
-                <div className="horaires__slot horaires__slot--alt">
-                  <div className="horaires__day">Jeudi</div>
-                  <div className="horaires__time">Entraînement libre</div>
-                  <div className="horaires__desc">Pas de cours, mais la salle reste accessible pour s'entraîner</div>
-                </div>
-              </div>
-              <div className="horaires__sessions">
-                <h4>Dates à venir</h4>
-                <div className="horaires__session-list">
-                  <div className="horaires__session">
-                    <span className="horaires__session-date">04 – 15 janvier 2027</span>
-                    <span className="horaires__session-status">Places disponibles</span>
-                  </div>
-                  <div className="horaires__session">
-                    <span className="horaires__session-date">15 – 25 février 2027</span>
-                    <span className="horaires__session-status">Places disponibles</span>
-                  </div>
-                  <div className="horaires__session">
-                    <span className="horaires__session-date">16 – 26 mars 2027</span>
-                    <span className="horaires__session-status">Places disponibles</span>
-                  </div>
-                </div>
-                <p className="horaires__note">
-                  D'autres sessions sont programmées tout au long de l'année.
-                  Contacte-nous pour connaître les prochaines dates.
-                </p>
-              </div>
-            </div>
+              <a href="#contact" className="btn btn--primary">
+                S&apos;inscrire au prochain stage →
+              </a>
+            </ScrollReveal>
           </div>
         </section>
 
 
 
-{/* PERMIS B – STRUCTURE */}
-<section className="section section--light" id="permis-b" aria-label="Permis B">
+{/* FORMATION PRATIQUE — Permis B + Simulateur + Boîte auto fusionnés */}
+<section className="section section--light" id="permis-b" aria-label="Formation pratique">
   <div className="container">
-    <div className="section__heading fade-in">
+    <ScrollReveal className="section__heading">
       <h2 className="section__title">
-        Un programme pratique structuré, pensé pour l'autonomie.
+        Ta formation pratique, étape par étape.
       </h2>
       <p className="section__subtitle">
-        Plutôt que d'enchaîner des heures sans fil conducteur, nous avons découpé ta formation en étapes claires.
-        Tu sais où tu en es, ce qui vient ensuite et ce qu'il te reste à consolider.
+        Pas d&apos;heures empilées au hasard. Un parcours découpé en 4 étapes claires, avec simulateur de conduite pour démarrer en confiance.
       </p>
-    </div>
+    </ScrollReveal>
+
     <div className="photo-banner photo-banner--wide fade-in">
       <Image
         src="/photos/voiture-dubard.jpg"
@@ -328,294 +229,99 @@ export default async function HomePage() {
         className="photo-banner__img"
       />
     </div>
-    <div className="grid grid--2">
-      <div className="card fade-in">
-        <div className="card__eyebrow">Étape 1</div>
-        <h3 className="card__title">Bases techniques et confort de conduite.</h3>
-        <p className="card__text">
-          Prise en main du véhicule, position, regard, trajectoires de base. Tu apprends à être à l'aise avec la voiture
-          avant d'affronter des situations complexes.
-        </p>
-      </div>
-      <div className="card fade-in fade-in--delayed">
-        <div className="card__eyebrow">Étape 2</div>
-        <h3 className="card__title">Circulation simple et premières analyses.</h3>
-        <p className="card__text">
-          Ronds-points simples, priorités, intersections : tu commences à lire la route et à anticiper les autres
-          usagers, sans être débordé(e) par la technique.
-        </p>
-      </div>
-      <div className="card fade-in">
-        <div className="card__eyebrow">Étape 3</div>
-        <h3 className="card__title">Trafic réel &amp; situations variées.</h3>
-        <p className="card__text">
-          Zones denses, dépassements, insertions, voies rapides. On multiplie les situations pour que tu ne découvres pas
-          tout le jour de l'examen.
-        </p>
-      </div>
-      <div className="card fade-in fade-in--delayed">
-        <div className="card__eyebrow">Étape 4</div>
-        <h3 className="card__title">Préparation fine à l'examen.</h3>
-        <p className="card__text">
-          Séances d'entraînement en condition réelle, gestion du stress, rappel des attentes de l'examinateur et des
-          erreurs éliminatoires fréquentes.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-{/* BOÎTE AUTOMATIQUE */}
-<section className="section section--white section--compact" id="boite-auto" aria-label="Boîte automatique">
-  <div className="container">
-    <div className="section__heading fade-in">
-      <h2 className="section__title">
-        Moins de mécanique, plus d'analyse. Le permis en boîte auto, tout simplement.
-      </h2>
-      <p className="section__subtitle">
-        En choisissant la boîte automatique, tu élimines la gestion de l'embrayage et des vitesses. Tu peux te
-        concentrer sur ce qui compte le plus : la route, les autres, tes décisions.
-      </p>
-    </div>
-    <div className="feature-split">
-      <div className="feature-split__main fade-in">
-        <h3 className="card__title">Pourquoi choisir la boîte auto&nbsp;?</h3>
-        <ul className="card__list">
-          <li>Moins de stress au démarrage, dans les côtes ou en ville dense.</li>
-          <li>Apprentissage plus rapide de l'observation et de l'anticipation.</li>
-          <li>Permis obtenu sur boîte automatique, avec la possibilité de passer ensuite à la boîte manuelle.</li>
-        </ul>
-        <p className="card__meta">
-          Après l'obtention du permis, une <strong>formation complémentaire de 7 heures</strong> te permet
-          de conduire aussi une boîte manuelle, sans repasser d'examen.
-        </p>
-      </div>
-      <div className="feature-split__aside fade-in fade-in--delayed">
-        <h3 className="card__title">La passerelle 7h</h3>
-        <ul className="card__list">
-          <li>Rappel des bases mécaniques (embrayage, point de patinage, démarrage en côte).</li>
-          <li>Enchaînement de situations réelles pour automatiser tes gestes.</li>
-          <li>Bilan final pour valider ensemble ton aisance en boîte manuelle.</li>
-        </ul>
-        <a href="#contact" className="card__cta">
-          Parler avec un formateur de la boîte auto
-          <span>→</span>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-{/* SIMULATEUR DE CONDUITE */}
-<section className="section section--dark" id="simulateur" aria-label="Simulateur de conduite">
-  <div className="container">
-    <div className="section__heading fade-in">
-      <h2 className="section__title">Un simulateur pour te tromper ici, pas sur la route.</h2>
-      <p className="section__subtitle">
-        Le simulateur permet de travailler en toute sécurité les gestes techniques qui demandent 
-        de la répétition : démarrages, freinages, trajectoires, gestion du regard. Tu peux te tromper, 
-        recommencer, progresser… sans danger.
-      </p>
-    </div>
 
-    <div className="simulateur-layout fade-in">
-      <div className="simulateur-layout__photo">
-        <Image
-          src="/photos/simulateur-conduite.jpg"
-          alt="Simulateur de conduite Ediser avec triple écran dans la salle dédiée"
-          width={1200}
-          height={1600}
-          sizes="(max-width: 768px) 100vw, 40vw"
-          className="photo-banner__img"
-        />
-      </div>
-      <div className="benefits">
-        <div className="benefit">
-          <strong>Démarrage, freinage, coordination.</strong>
-          <span>Doser tes pédales, garder une trajectoire stable, coordonner regard et mains — sans pression.</span>
-        </div>
-        <div className="benefit">
-          <strong>Intersections, ronds-points, surprises.</strong>
-          <span>Des exercices progressifs pour préparer les situations que tu retrouveras sur route.</span>
-        </div>
-        <div className="benefit">
-          <strong>Confiance avant la vraie voiture.</strong>
-          <span>Tes premières heures sur route seront plus sereines — tu arrives avec déjà des réflexes.</span>
+    <ScrollReveal className="steps-timeline" stagger={100}>
+      <div className="step">
+        <span className="step__number">1</span>
+        <div>
+          <h3 className="step__title">Bases techniques</h3>
+          <p className="step__text">Prise en main du véhicule, position, regard, trajectoires. Tu commences sur simulateur pour acquérir les réflexes sans pression.</p>
         </div>
       </div>
+      <div className="step">
+        <span className="step__number">2</span>
+        <div>
+          <h3 className="step__title">Circulation simple</h3>
+          <p className="step__text">Ronds-points, priorités, intersections : tu apprends à lire la route et anticiper les autres usagers.</p>
+        </div>
+      </div>
+      <div className="step">
+        <span className="step__number">3</span>
+        <div>
+          <h3 className="step__title">Trafic réel</h3>
+          <p className="step__text">Zones denses, dépassements, voies rapides. On multiplie les situations pour que rien ne soit nouveau le jour J.</p>
+        </div>
+      </div>
+      <div className="step">
+        <span className="step__number">4</span>
+        <div>
+          <h3 className="step__title">Préparation examen</h3>
+          <p className="step__text">Conditions réelles, gestion du stress, rappel des erreurs éliminatoires fréquentes.</p>
+        </div>
+      </div>
+    </ScrollReveal>
+
+    <ScrollReveal className="formation-options">
+      <div className="formation-option">
+        <h3 className="formation-option__title">Boîte automatique</h3>
+        <p className="formation-option__text">
+          Moins de mécanique, plus d&apos;analyse. Après le permis, une passerelle de 7h te permet de conduire aussi en boîte manuelle.
+        </p>
+      </div>
+      <div className="formation-option">
+        <h3 className="formation-option__title">Simulateur de conduite</h3>
+        <p className="formation-option__text">
+          Triple écran, exercices progressifs. Tu travailles démarrages, freinages et trajectoires en toute sécurité avant la vraie voiture.
+        </p>
+      </div>
+    </ScrollReveal>
+
+    <div className="section__cta fade-in">
+      <a href="#contact" className="btn btn--primary">Parler avec un formateur →</a>
     </div>
   </div>
 </section>
-{/* CONDUITE ACCOMPAGNÉE / SUPERVISÉE */}
-<section className="section section--white" id="accompagnee" aria-label="Conduite accompagnée">
+{/* CONDUITE ACCOMPAGNÉE / SUPERVISÉE — condensé */}
+<section className="section section--white section--compact" id="accompagnee" aria-label="Conduite accompagnée">
   <div className="container">
-    <div className="section__heading fade-in">
+    <ScrollReveal className="section__heading">
       <h2 className="section__title">
-        Conduite accompagnée ou supervisée : accumuler des kilomètres, sans brûler les étapes.
+        Conduite accompagnée ou supervisée : des kilomètres avant le jour J.
       </h2>
-      <p className="section__subtitle">
-        L'examen dure quelques dizaines de minutes. Ta vie de conducteur durera des années. La conduite accompagnée ou
-        supervisée te permet de prendre le temps de pratiquer, analyser, corriger, avant le jour J.
-      </p>
-    </div>
+    </ScrollReveal>
 
-    <div className="compare fade-in">
+    <ScrollReveal className="compare">
       <div className="compare__option">
         <p className="compare__label">Dès 15 ans</p>
-        <h3 className="card__title">Conduite accompagnée (AAC)</h3>
+        <h3 className="card__title">Accompagnée (AAC)</h3>
         <p className="card__text">
-          Pour les plus jeunes, c'est le format idéal pour apprendre sur la durée, avec un adulte référent à tes côtés.
+          Formation initiale avec nous, puis conduite longue durée avec un accompagnateur. Retours réguliers pour ajuster.
         </p>
-        <ul className="card__list">
-          <li>Phase de formation initiale avec l'auto-école.</li>
-          <li>Conduite avec accompagnateur sur une longue période.</li>
-          <li>Retour régulier avec nous pour ajuster et consolider.</li>
-        </ul>
       </div>
 
       <div className="compare__divider" />
 
       <div className="compare__option">
         <p className="compare__label compare__label--warm">Dès 18 ans</p>
-        <h3 className="card__title">Conduite supervisée</h3>
+        <h3 className="card__title">Supervisée</h3>
         <p className="card__text">
-          Après un premier parcours de formation, tu peux continuer à conduire avec un accompagnateur en attendant
-          une date d'examen ou pour renforcer tes automatismes.
+          Après ta formation, continue à rouler avec un accompagnateur pour gagner en confiance avant l&apos;examen.
         </p>
-        <ul className="card__list">
-          <li>Idéal si tu manques de confiance ou de kilomètres.</li>
-          <li>Tu restes dans un cadre encadré et sécurisé.</li>
-          <li>Nous restons disponibles pour faire le point et ajuster.</li>
-        </ul>
         <a href="#contact" className="card__cta">
-          Discuter de la meilleure option pour toi
-          <span>→</span>
+          En savoir plus <span>→</span>
         </a>
       </div>
-    </div>
+    </ScrollReveal>
   </div>
 </section>
-{/* CERTIFICATION QUALIOPI */}
-<section className="section section--white section--compact" id="qualiopi" aria-label="Certification Qualiopi">
+{/* TÉMOIGNAGES — section simplifiée, pillars supprimés, Qualiopi déplacé au footer */}
+<section className="section section--dark section--generous" id="pedagogie" aria-label="Témoignages">
   <div className="container">
-    <div className="section__heading fade-in">
-      <h2 className="section__title">Certifiée Qualiopi</h2>
-      <p className="section__subtitle">
-        La certification qualité a été délivrée à notre organisme au titre
-        de la catégorie d'action suivante : <strong>actions de formation</strong>.
-      </p>
-    </div>
+    <ScrollReveal className="section__heading">
+      <h2 className="section__title">Ils ont obtenu leur permis avec nous.</h2>
+    </ScrollReveal>
 
-    <div className="qualiopi fade-in">
-      <div className="qualiopi__badge">
-        <div className="qualiopi__mark">
-          <span className="qualiopi__mark-q">Q</span>
-        </div>
-        <div className="qualiopi__info">
-          <h3 className="qualiopi__title">Certification Qualiopi</h3>
-          <p className="qualiopi__subtitle">
-            Référentiel National Qualité – Article L.6316-3 du Code du travail
-          </p>
-        </div>
-      </div>
-
-      <div className="qualiopi__details">
-        <div className="qualiopi__detail">
-          <span className="qualiopi__detail-label">Organisme certifié</span>
-          <span className="qualiopi__detail-value">PERMIS DE REUSSIR (Auto-école Dubard)</span>
-        </div>
-        <div className="qualiopi__detail">
-          <span className="qualiopi__detail-label">Catégorie d'action</span>
-          <span className="qualiopi__detail-value">Actions de formation</span>
-        </div>
-        <div className="qualiopi__detail">
-          <span className="qualiopi__detail-label">Organisme certificateur</span>
-          <span className="qualiopi__detail-value">Ministère de l'Intérieur</span>
-        </div>
-        <div className="qualiopi__detail">
-          <span className="qualiopi__detail-label">Validité</span>
-          <span className="qualiopi__detail-value">02 avril 2024 – 27 mars 2027</span>
-        </div>
-        <div className="qualiopi__detail">
-          <span className="qualiopi__detail-label">N° déclaration d'activité</span>
-          <span className="qualiopi__detail-value">04 97 35306 97</span>
-        </div>
-      </div>
-
-      <div className="qualiopi__actions">
-        <a
-          href="/documents/certificat-qualiopi.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn--primary"
-        >
-          Télécharger le certificat (PDF)
-        </a>
-        <a href="/formations" className="btn btn--ghost">
-          Voir nos formations
-        </a>
-      </div>
-
-      <p className="qualiopi__note">
-        Cette certification atteste du respect des exigences du Référentiel
-        National Qualité (32 indicateurs) et permet l'éligibilité de nos
-        formations au financement par des aides publiques (Compte Personnel de Formation, France Travail…).
-      </p>
-    </div>
-  </div>
-</section>
-
-{/* PÉDAGOGIE & TÉMOIGNAGES */}
-<section className="section section--dark section--generous" id="pedagogie" aria-label="Pédagogie et témoignages">
-  <div className="container">
-    <div className="section__heading fade-in">
-      <h2 className="section__title">Structure, bienveillance, suivi.</h2>
-      <p className="section__subtitle">
-        Derrière chaque permis obtenu, il y a une méthode claire. Nous ne te promettons pas de "truc magique", mais un
-        cadre sérieux, humain et exigeant pour progresser avec confiance jusqu'à l'examen.
-      </p>
-    </div>
-
-    <div className="photo-banner photo-banner--wide fade-in">
-      <Image
-        src="/photos/agence-triptique.jpg"
-        alt="L'agence Saint-Louis : accueil chaleureux, salle de code équipée et simulateur de conduite"
-        width={1600}
-        height={533}
-        sizes="(max-width: 768px) 100vw, 90vw"
-        className="photo-banner__img"
-      />
-    </div>
-
-    <div className="pillars">
-      <div className="pillar fade-in">
-        <p className="pillar__tag">Structure</p>
-        <h3 className="pillar__title">Une formation structurée.</h3>
-        <p className="pillar__text">
-          Du code à la conduite, chaque étape est pensée, planifiée et expliquée. Tu sais toujours où tu en es et ce que
-          tu travailles. On ne laisse pas ta progression au hasard.
-        </p>
-      </div>
-
-      <div className="pillar fade-in fade-in--delayed">
-        <p className="pillar__tag">Bienveillance</p>
-        <h3 className="pillar__title">Une bienveillance exigeante.</h3>
-        <p className="pillar__text">
-          On t'encourage, on t'écoute, on adapte notre pédagogie. Mais on te dit aussi ce qui doit progresser, avec des
-          retours clairs, pour que tu grandisses à chaque leçon.
-        </p>
-      </div>
-
-      <div className="pillar fade-in">
-        <p className="pillar__tag">Suivi</p>
-        <h3 className="pillar__title">Un suivi continu.</h3>
-        <p className="pillar__text">
-          Bilans réguliers, échanges avec les parents si besoin, visibilité sur le nombre d'heures et le niveau atteint :
-          tout est transparent pour éviter les mauvaises surprises.
-        </p>
-      </div>
-    </div>
-
-
-    <div className="eleves-reussite fade-in">
+    <ScrollReveal className="eleves-reussite">
       <div className="eleves-reussite__photo">
         <Image
           src="/photos/eleve-permis-reussi.jpg"
@@ -636,11 +342,11 @@ export default async function HomePage() {
           className="eleves-reussite__img"
         />
       </div>
-    </div>
+    </ScrollReveal>
 
-    <div className="section__heading avis__heading">
+    <ScrollReveal className="section__heading avis__heading">
       <h3 className="section__title">Ce que disent nos élèves</h3>
-    </div>
+    </ScrollReveal>
 
     {averageRating !== null && totalReviews > 0 ? (
       <>
@@ -746,6 +452,10 @@ export default async function HomePage() {
   <div className="container">
     <div className="footer__inner">
       <div>
+        <div className="footer__qualiopi">
+          <span className="footer__qualiopi-badge">Q</span>
+          <span>Certifiée Qualiopi — Actions de formation — <a href="/documents/certificat-qualiopi.pdf" target="_blank" rel="noopener noreferrer">Voir le certificat</a></span>
+        </div>
         <div>© {new Date().getFullYear()} Auto-école Dubard – Tous droits réservés.</div>
         <div className="footer__agrements">
           Agréments préfectoraux : E 21 974 0023 0 (Saint-Louis) – E 21 974 0024 0 (La Rivière) | NDA : 04 97 35306 97

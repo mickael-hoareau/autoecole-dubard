@@ -152,31 +152,35 @@ export function ContactSection() {
               </button>
             </div>
 
-            {status === "success" && (
-              <p
-                style={{
-                  fontSize: "0.8rem",
-                  color: "#16a34a",
-                  marginTop: "0.35rem",
-                }}
-              >
-                Merci ! Ta demande a bien été envoyée. Nous te recontactons
-                rapidement.
-              </p>
-            )}
+            <div aria-live="polite" aria-atomic="true">
+              {status === "success" && (
+                <p
+                  role="status"
+                  style={{
+                    fontSize: "0.8rem",
+                    color: "#16a34a",
+                    marginTop: "0.35rem",
+                  }}
+                >
+                  Merci ! Ta demande a bien été envoyée. Nous te recontactons
+                  rapidement.
+                </p>
+              )}
 
-            {status === "error" && (
-              <p
-                style={{
-                  fontSize: "0.8rem",
-                  color: "#b91c1c",
-                  marginTop: "0.35rem",
-                }}
-              >
-                Une erreur est survenue. Tu peux réessayer ou nous appeler au
-                0262 26 11 57.
-              </p>
-            )}
+              {status === "error" && (
+                <p
+                  role="alert"
+                  style={{
+                    fontSize: "0.8rem",
+                    color: "#b91c1c",
+                    marginTop: "0.35rem",
+                  }}
+                >
+                  Une erreur est survenue. Tu peux réessayer ou nous appeler au
+                  0262 26 11 57.
+                </p>
+              )}
+            </div>
 
             <p style={{ fontSize: "0.78rem", color: "#6b7280", marginTop: "0.4rem" }}>
               En envoyant ce formulaire, tu acceptes que nous te recontactions
@@ -228,7 +232,7 @@ export function ContactSection() {
             </div>
 
             <div className="contact-whatsapp">
-              <span>💬</span>
+              <span aria-hidden="true">💬</span>
               <div>
                 Préfères-tu WhatsApp&nbsp;?
                 <br />

@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  const closeMenu = useCallback(() => setOpen(false), []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -16,6 +18,19 @@ export function Header() {
 
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeMenu();
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [open, closeMenu]);
 
   return (
     <header className={`header ${scrolled ? "header--scrolled" : ""}`}>
@@ -45,12 +60,6 @@ export function Header() {
           <a href="#permis-b" className="nav__link">
             Permis B
           </a>
-          <a href="#boite-auto" className="nav__link">
-            Boîte auto
-          </a>
-          <a href="#simulateur" className="nav__link">
-            Simulateur
-          </a>
           <a href="#accompagnee" className="nav__link">
             Accompagnée
           </a>
@@ -58,7 +67,7 @@ export function Header() {
           {/* CONTACT MOBILE DANS LE MENU */}
           <div className="nav__mobile-contact">
             <a href="tel:0262261157" className="nav__mobile-contact-link">
-              📞 Appeler : 0262 26 11 57
+              <span aria-hidden="true">📞</span> Appeler : 0262 26 11 57
             </a>
             <a
               href="https://wa.me/262262261157"
@@ -66,7 +75,7 @@ export function Header() {
               rel="noopener noreferrer"
               className="nav__mobile-contact-link"
             >
-              💬 WhatsApp direct
+              <span aria-hidden="true">💬</span> WhatsApp direct
             </a>
           </div>
 
@@ -103,7 +112,8 @@ export function Header() {
         {/* TOGGLE MOBILE */}
         <button
           className="nav-toggle"
-          aria-label="Ouvrir le menu"
+          aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+          aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
         >
           <div className="nav-toggle__icon" />

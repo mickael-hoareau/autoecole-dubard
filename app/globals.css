@@ -1800,6 +1800,134 @@
       opacity: 0.7;
     }
 
+    .footer__qualiopi {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      font-size: var(--text-sm);
+    }
+
+    .footer__qualiopi-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: var(--color-primary);
+      color: #fff;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.875rem;
+      flex-shrink: 0;
+    }
+
+    .footer__qualiopi a {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* =========================
+       STEPS TIMELINE (Formation pratique)
+       ========================== */
+
+    .steps-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      margin: var(--space-2xl) 0;
+    }
+
+    .step {
+      display: flex;
+      gap: var(--space-lg);
+      align-items: flex-start;
+    }
+
+    .step__number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: var(--text-lg);
+      flex-shrink: 0;
+    }
+
+    .step__title {
+      font-size: var(--text-lg);
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: var(--space-2xs);
+    }
+
+    .step__text {
+      font-size: var(--text-base);
+      color: var(--color-muted);
+      line-height: var(--leading-normal);
+      max-width: 65ch;
+    }
+
+    /* Formation options (boîte auto + simulateur) */
+
+    .formation-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-lg);
+      margin: var(--space-2xl) 0 var(--space-lg);
+    }
+
+    .formation-option {
+      padding: var(--space-lg);
+      background: var(--color-bg-alt);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+    }
+
+    .formation-option__title {
+      font-size: var(--text-lg);
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: var(--space-xs);
+    }
+
+    .formation-option__text {
+      font-size: var(--text-sm);
+      color: var(--color-muted);
+      line-height: var(--leading-normal);
+      max-width: 55ch;
+    }
+
+    .section__cta {
+      text-align: center;
+      margin-top: var(--space-lg);
+    }
+
+    /* Code Challenge - next session CTA */
+
+    .code-next-session {
+      text-align: center;
+      margin-top: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg);
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .code-next-session__text {
+      font-size: var(--text-lg);
+      color: #cbd5e1;
+      margin-bottom: var(--space-lg);
+    }
+
+    .code-next-session__text strong {
+      color: #fff;
+    }
+
     /* =========================
        ANIMATIONS / TRANSITIONS
        ========================== */
@@ -2594,7 +2722,7 @@
 
     .code-stats__grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 2px;
       margin-top: var(--space-lg);
       border-radius: var(--radius-lg);
