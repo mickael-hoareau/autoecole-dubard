@@ -1774,6 +1774,21 @@
       color: #fff;
     }
 
+    .code-next-session__list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: var(--text-base);
+      color: #cbd5e1;
+    }
+
+    .code-next-session__list strong {
+      color: #fff;
+    }
+
     /* =========================
        ANIMATIONS / TRANSITIONS
        ========================== */

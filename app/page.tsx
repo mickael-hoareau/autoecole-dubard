@@ -83,7 +83,7 @@ export default async function HomePage() {
           <div className="container">
               <div className="hero__content">
                 <div className="hero__eyebrow">
-                  <span>Inscriptions ouvertes — Février 2027</span>
+                  <span>Inscriptions ouvertes — Février &amp; Mars 2027</span>
                 </div>
                 <h1 className="hero__title">
                   Ton permis,<br />
@@ -196,10 +196,14 @@ export default async function HomePage() {
 
             <ScrollReveal className="code-next-session">
               <p className="code-next-session__text">
-                Prochaine session : <strong>15 au 25 février 2027</strong> — places limitées.
+                Prochaines sessions :
               </p>
+              <ul className="code-next-session__list">
+                <li><strong>15 au 25 février 2027</strong></li>
+                <li><strong>16 au 26 mars 2027</strong> — vacances scolaires</li>
+              </ul>
               <a href="#contact" className="btn btn--primary">
-                S&apos;inscrire au prochain stage →
+                S&apos;inscrire à un stage →
               </a>
             </ScrollReveal>
           </div>
