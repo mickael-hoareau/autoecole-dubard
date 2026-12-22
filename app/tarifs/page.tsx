@@ -72,9 +72,9 @@ export default function Tarifs() {
                     <td><strong>10,00 €</strong></td>
                   </tr>
                   <tr>
-                    <td>Formation théorique</td>
+                    <td>Formation théorique (cours + tests en salle)</td>
                     <td>38 heures</td>
-                    <td><strong>135,00 €</strong></td>
+                    <td><strong>195,00 €</strong></td>
                   </tr>
                   <tr>
                     <td>Prépacode (accès en ligne)</td>

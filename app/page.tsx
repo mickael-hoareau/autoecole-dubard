@@ -67,7 +67,7 @@ export default async function HomePage() {
     <>
       <Header />
 
-      <main>
+      <main id="main">
         {/* HERO */}
         <section className="hero section" id="hero" aria-label="Présentation">
           <div className="hero__bg">
@@ -267,14 +267,13 @@ export default async function HomePage() {
                 <div className="code-stats__card">
                   <div className="code-stats__value"><CountUp end={175} duration={1200} /></div>
                   <div className="code-stats__label">réussites au code</div>
-                  <div className="code-stats__sub">Résultats en cours de mise à jour</div>
                 </div>
               </div>
             </ScrollReveal>
 
             {/* Horaires Code Challenge */}
             <div className="horaires fade-in" id="horaires">
-              <h3 className="horaires__title">Prochaines sessions</h3>
+              <h3 className="horaires__title">Horaires et sessions</h3>
               <p className="horaires__subtitle">
                 Stage intensif sur 2 semaines.
                 Nombre de places limité par session pour un accompagnement de qualité.
@@ -297,7 +296,7 @@ export default async function HomePage() {
                 </div>
               </div>
               <div className="horaires__sessions">
-                <h4>Prochaines sessions</h4>
+                <h4>Dates à venir</h4>
                 <div className="horaires__session-list">
                   <div className="horaires__session">
                     <span className="horaires__session-date">04 – 15 janvier 2027</span>

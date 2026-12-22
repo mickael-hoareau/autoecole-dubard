@@ -37,6 +37,7 @@ export default function RootLayout({
   return (
     <html lang="fr" className={bricolage.variable}>
       <body>
+        <a href="#main" className="skip-link">Aller au contenu</a>
         {children}
         <Analytics />
         <GoogleAnalytics />

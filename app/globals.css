@@ -38,6 +38,23 @@
       border-radius: 4px;
     }
 
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: var(--space-md);
+      background: var(--color-primary);
+      color: #fff;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--radius);
+      z-index: 1000;
+      font-weight: 600;
+      transition: top 0.2s;
+    }
+
+    .skip-link:focus {
+      top: var(--space-sm);
+    }
+
     /* =========================
        DESIGN SYSTEM
        ========================== */
@@ -521,6 +538,7 @@
       background: #0f172a;
       color: var(--color-border-light);
       overflow: hidden;
+      --color-muted: #94a3b8;
     }
 
     .hero__bg {
@@ -702,6 +720,7 @@
       color: var(--color-muted);
       margin-bottom: var(--space-sm);
       text-wrap: pretty;
+      max-width: 65ch;
     }
 
     .card__list {
@@ -1799,7 +1818,17 @@
       }
 
       .hero {
-        padding-top: var(--space-3xl);
+        padding-top: var(--space-xl);
+        padding-bottom: var(--space-2xl);
+      }
+
+      .hero__meta {
+        display: none;
+      }
+
+      .hero__ctas {
+        flex-direction: column;
+        gap: var(--space-sm);
       }
 
       .section {
