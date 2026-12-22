@@ -5,6 +5,7 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { CookieBanner } from "@/components/CookieBanner";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
+import { RevealObserver } from "@/components/RevealObserver";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -40,6 +41,7 @@ export default function RootLayout({
         <Analytics />
         <GoogleAnalytics />
         <CookieBanner />
+        <RevealObserver />
       </body>
     </html>
   );

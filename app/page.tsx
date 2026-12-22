@@ -2,6 +2,8 @@
 import Image from "next/image";
 import { Header } from "@/components/Header";
 import { ContactSection } from "@/components/ContactSection";
+import { ScrollReveal } from "@/components/ScrollReveal";
+import { CountUp } from "@/components/CountUp";
 import {
   getCompanyRating,
   getCompanySurveys,
@@ -79,7 +81,7 @@ export default async function HomePage() {
             />
           </div>
           <div className="container">
-              <div className="hero__content fade-in">
+              <div className="hero__content">
                 <div className="hero__eyebrow">
                   <span>Nouveau</span>
                   <p>Un parcours complet, du code à la conduite.</p>
@@ -122,14 +124,14 @@ export default async function HomePage() {
         {/* QUEL PARCOURS POUR TOI ? */}
         <section className="section section--white section--compact" id="parcours" aria-label="Trouver ton parcours">
           <div className="container">
-            <div className="section__heading fade-in">
+            <ScrollReveal className="section__heading">
               <h2 className="section__title">Quel parcours pour toi ?</h2>
               <p className="section__subtitle">
                 Chaque situation est différente. Dis-nous où tu en es, on t'oriente vers la bonne formule.
               </p>
-            </div>
+            </ScrollReveal>
 
-            <div className="pathways fade-in">
+            <ScrollReveal className="pathways" stagger={150}>
               <a href="#accompagnee" className="pathway">
                 <span className="pathway__age">Dès 15 ans</span>
                 <h3 className="pathway__title">Tu veux commencer tôt</h3>
@@ -165,14 +167,14 @@ export default async function HomePage() {
                   Découvrir le Code Challenge <span>→</span>
                 </span>
               </a>
-            </div>
+            </ScrollReveal>
           </div>
         </section>
 
         {/* CODE CHALLENGE */}
         <section className="section section--white" id="code" aria-label="Code Challenge">
           <div className="container">
-            <div className="section__heading fade-in">
+            <ScrollReveal className="section__heading">
               <h2 className="section__title">
                 Le Code Challenge : 2 semaines pour poser des bases solides.
               </h2>
@@ -181,8 +183,8 @@ export default async function HomePage() {
                 jour. Tu ne révises plus seul devant ton écran : tu es
                 accompagné(e), corrigé(e) et guidé(e) à chaque étape.
               </p>
-            </div>
-            <div className="photo-banner fade-in">
+            </ScrollReveal>
+            <ScrollReveal className="photo-banner">
               <Image
                 src="/photos/cours-code-action.jpg"
                 alt="Cours de code en salle : formatrice au tableau interactif devant un groupe d'élèves attentifs"
@@ -191,9 +193,9 @@ export default async function HomePage() {
                 sizes="(max-width: 768px) 100vw, 80vw"
                 className="photo-banner__img"
               />
-            </div>
+            </ScrollReveal>
             <div className="grid grid--2">
-              <div className="card--soft fade-in">
+              <ScrollReveal className="card--soft">
                 <div className="card__eyebrow">Stage encadré</div>
                 <h3 className="card__title">
                   Un rythme calé sur ta réussite, pas sur le hasard.
@@ -216,8 +218,8 @@ export default async function HomePage() {
                   Prochaine session : <strong>4 au 15 janvier 2027</strong> –
                   places disponibles, nombre limité par groupe.
                 </p>
-              </div>
-              <div className="card fade-in fade-in--delayed">
+              </ScrollReveal>
+              <ScrollReveal className="card" stagger={150}>
                 <div className="card__eyebrow">Apprentissage actif</div>
                 <h3 className="card__title">
                   Des outils numériques pour travailler comme tu révises
@@ -247,28 +249,28 @@ export default async function HomePage() {
                   S'inscrire à une prochaine session
                   <span>→</span>
                 </a>
-              </div>
+              </ScrollReveal>
             </div>
 
             {/* Code Challenge en chiffres */}
-            <div className="code-stats fade-in">
+            <ScrollReveal className="code-stats">
               <h3 className="horaires__title">Le Code Challenge en chiffres · 2026</h3>
               <div className="code-stats__grid">
                 <div className="code-stats__card">
-                  <div className="code-stats__value">8</div>
+                  <div className="code-stats__value"><CountUp end={8} duration={800} /></div>
                   <div className="code-stats__label">stages organisés</div>
                 </div>
                 <div className="code-stats__card">
-                  <div className="code-stats__value">216</div>
+                  <div className="code-stats__value"><CountUp end={216} duration={1200} /></div>
                   <div className="code-stats__label">participations</div>
                 </div>
                 <div className="code-stats__card">
-                  <div className="code-stats__value">175</div>
+                  <div className="code-stats__value"><CountUp end={175} duration={1200} /></div>
                   <div className="code-stats__label">réussites au code</div>
                   <div className="code-stats__sub">Résultats en cours de mise à jour</div>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
 
             {/* Horaires Code Challenge */}
             <div className="horaires fade-in" id="horaires">
