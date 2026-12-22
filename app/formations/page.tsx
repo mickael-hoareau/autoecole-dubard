@@ -38,7 +38,7 @@ function ReferentBlock() {
 function AccessibiliteBlock() {
   return (
     <div className="formation__item">
-      <h4>Accessibilité aux personnes en situation de handicap</h4>
+      <h3>Accessibilité aux personnes en situation de handicap</h3>
       <p>
         Nos locaux sont accessibles aux personnes à mobilité réduite. Pour toute
         situation de handicap (moteur, sensoriel, cognitif, psychique…),
@@ -82,6 +82,7 @@ export default function Formations() {
         {/* EN-TÊTE */}
         <section
           className="section section--light"
+          aria-label="Nos formations"
           style={{ paddingBottom: "2rem" }}
         >
           <div className="container">
@@ -121,7 +122,7 @@ export default function Formations() {
         {/* ═══════════════════════════════════════
             PROCÉDÉ D'ÉVALUATION (Qualiopi ind. 11)
             ═══════════════════════════════════════ */}
-        <section className="section section--white" id="evaluation">
+        <section className="section section--white" id="evaluation" aria-label="Évaluation de départ">
           <div className="container">
             <div className="section__heading fade-in">
               <p className="section__eyebrow">Qualité</p>
@@ -178,7 +179,7 @@ export default function Formations() {
                       objectifs de la prochaine séance
                     </li>
                     <li>
-                      <strong>Rendez-vous pédagogiques</strong> (AAC et supervisée) :
+                      <strong>Rendez-vous pédagogiques</strong> (conduite accompagnée et supervisée) :
                       bilan intermédiaire avec l'élève et l'accompagnateur
                     </li>
                   </ul>
@@ -196,7 +197,7 @@ export default function Formations() {
                   </p>
                   <ul>
                     <li>
-                      <strong>ETG (code) :</strong> présentation lorsque les
+                      <strong>Examen du code :</strong> présentation lorsque les
                       résultats aux examens blancs sont régulièrement supérieurs
                       à 35/40
                     </li>
@@ -206,8 +207,8 @@ export default function Formations() {
                       blancs de conduite
                     </li>
                     <li>
-                      <strong>Examens blancs :</strong> séances de 4h en conditions
-                      réelles d'examen (parcours, manœuvres, vérifications)
+                      <strong>PrépaPermis :</strong> séances de 4h en conditions
+                      réelles d'examen (mises en situation, observations, examens blancs et débriefing)
                     </li>
                     <li>
                       En cas d'échec, un bilan est réalisé pour identifier les
@@ -232,7 +233,7 @@ export default function Formations() {
         {/* ═══════════════════════════════════════
             FORMATION 1 : CODE DE LA ROUTE
             ═══════════════════════════════════════ */}
-        <section className="section section--white" id="code">
+        <section className="section section--white" id="code" aria-label="Stage Code Challenge">
           <div className="container">
             <div className="formation fade-in">
               <div className="formation__header">
@@ -244,7 +245,7 @@ export default function Formations() {
 
               <div className="formation__grid">
                 <div className="formation__item">
-                  <h4>Prérequis</h4>
+                  <h3>Prérequis</h3>
                   <ul>
                     <li>Avoir 15 ans révolus minimum</li>
                     <li>Pièce d'identité en cours de validité</li>
@@ -258,7 +259,7 @@ export default function Formations() {
                 </div>
 
                 <div className="formation__item">
-                  <h4>Objectifs de la formation</h4>
+                  <h3>Objectifs de la formation</h3>
                   <ul>
                     <li>
                       Acquérir les connaissances théoriques nécessaires à la
@@ -279,15 +280,15 @@ export default function Formations() {
                 </div>
 
                 <div className="formation__item">
-                  <h4>Durée</h4>
+                  <h3>Durée</h3>
                   <p>
-                    <strong>33 heures</strong> de formation théorique, réparties
-                    sur <strong>2 semaines</strong> de stage intensif.
+                    <strong>38 heures</strong> de formation théorique, réparties
+                    sur <strong>2 semaines</strong> (8 jours encadrés).
                   </p>
                 </div>
 
                 <div className="formation__item">
-                  <h4>Modalités et délais d'accès</h4>
+                  <h3>Modalités et délais d'accès</h3>
                   <p>
                     Inscription en agence ou par téléphone au 0262 26 11 57.
                     L'accès à la formation est conditionné à la constitution du
@@ -301,14 +302,14 @@ export default function Formations() {
                 </div>
 
                 <div className="formation__item">
-                  <h4>Tarifs</h4>
+                  <h3>Tarifs</h3>
                   <p>
                     <strong>Forfait Code : 345 € TTC</strong>
                   </p>
                   <p>
                     Comprend : inscription, livre de code, formation théorique
-                    (33h), Prépacode (accès en ligne), tests de code,
-                    accompagnement ETG, redevance État (30 €).
+                    (38h), Prépacode (accès en ligne), tests de code,
+                    accompagnement examen du code, redevance État (30 €).
                   </p>
                   <p>
                     <a href="/tarifs">Voir tous les tarifs détaillés →</a>
@@ -316,16 +317,16 @@ export default function Formations() {
                 </div>
 
                 <div className="formation__item">
-                  <h4>Contacts et référents</h4>
+                  <h3>Contacts et référents</h3>
                   <ReferentBlock />
                 </div>
 
                 <div className="formation__item">
-                  <h4>Méthodes mobilisées</h4>
+                  <h3>Méthodes mobilisées</h3>
                   <ul>
                     <li>
                       Cours théoriques en salle animés par un enseignant
-                      diplômé (BEPECASER ou Titre Pro ECSR)
+                      titulaire du diplôme d'enseignant de la conduite
                     </li>
                     <li>
                       Plateforme d'entraînement en ligne Prépacode (accès
@@ -345,7 +346,7 @@ export default function Formations() {
                 </div>
 
                 <div className="formation__item">
-                  <h4>Modalités d'évaluation</h4>
+                  <h3>Modalités d'évaluation</h3>
                   <ul>
                     <li>
                       Tests de code réguliers en salle et en ligne (séries de
@@ -377,23 +378,23 @@ export default function Formations() {
         {/* ═══════════════════════════════════════
             FORMATION 2 : PERMIS B – BOÎTE MANUELLE
             ═══════════════════════════════════════ */}
-        <section className="section section--light" id="permis-b-bvm">
+        <section className="section section--light" id="permis-b-bvm" aria-label="Permis B boîte manuelle">
           <div className="container">
             <div className="formation fade-in">
               <div className="formation__header">
                 <div className="formation__tag">Formation pratique</div>
                 <h2 className="formation__title">
-                  Permis B – Boîte manuelle (BVM)
+                  Permis B – Boîte manuelle
                 </h2>
               </div>
 
               <div className="formation__grid">
                 <div className="formation__item">
-                  <h4>Prérequis</h4>
+                  <h3>Prérequis</h3>
                   <ul>
                     <li>Avoir 17 ans révolus minimum</li>
                     <li>
-                      Être titulaire de l'ETG (code) en cours de validité
+                      Avoir obtenu l'examen du code de la route en cours de validité
                     </li>
                     <li>Pièce d'identité en cours de validité</li>
                     <li>
@@ -412,7 +413,7 @@ export default function Formations() {
                 </div>
 
                 <div className="formation__item">
-                  <h4>Objectifs de la formation</h4>
+                  <h3>Objectifs de la formation</h3>
                   <p>
                     Conformément au Référentiel pour l'Éducation à une Mobilité
                     Citoyenne (REMC), la formation vise à acquérir les 4
@@ -440,7 +441,7 @@ export default function Formations() {
                 </div>
 
                 <div className="formation__item">
-                  <h4>Durée</h4>
+                  <h3>Durée</h3>
                   <p>
                     <strong>20 heures minimum</strong> de conduite obligatoires
                     (dont 15h minimum sur voies ouvertes à la circulation).
@@ -448,12 +449,12 @@ export default function Formations() {
                   <p>
                     Forfait 25h disponible pour une formation plus approfondie.
                     Des heures supplémentaires sont possibles au tarif unitaire
-                    (45 €/h).
+                    (50 €/h).
                   </p>
                 </div>
 
                 <div className="formation__item">
-                  <h4>Modalités et délais d'accès</h4>
+                  <h3>Modalités et délais d'accès</h3>
                   <p>
                     Inscription en agence. La formation débute par une
                     évaluation de départ qui permet de définir un volume
@@ -468,12 +469,12 @@ export default function Formations() {
                 </div>
 
                 <div className="formation__item">
-                  <h4>Tarifs</h4>
+                  <h3>Tarifs</h3>
                   <p>
-                    <strong>Forfait Pratique BVM 20h : à partir de 1 150 € TTC</strong>
+                    <strong>Forfait Pratique Manuelle 20h : à partir de 1 150 € TTC</strong>
                   </p>
                   <p>
-                    <strong>Forfait Pratique BVM 25h : à partir de 1 375 € TTC</strong>
+                    <strong>Forfait Pratique Manuelle 25h : à partir de 1 375 € TTC</strong>
                   </p>
                   <p>
                     <strong>
@@ -486,18 +487,18 @@ export default function Formations() {
                     </strong>
                   </p>
                   <p>
-                    Heure supplémentaire : 45 € TTC.{" "}
+                    Heure supplémentaire : 50 € TTC.{" "}
                     <a href="/tarifs">Voir tous les tarifs détaillés →</a>
                   </p>
                 </div>
 
                 <div className="formation__item">
-                  <h4>Contacts et référents</h4>
+                  <h3>Contacts et référents</h3>
                   <ReferentBlock />
                 </div>
 
                 <div className="formation__item">
-                  <h4>Méthodes mobilisées</h4>
+                  <h3>Méthodes mobilisées</h3>
                   <ul>
                     <li>
                       Évaluation de départ pour définir le volume
@@ -508,8 +509,8 @@ export default function Formations() {
                       diplômé
                     </li>
                     <li>
-                      Jusqu'à 6h de simulateur de conduite pour l'acquisition
-                      des bases techniques (compétence 1)
+                      4h de simulateur de conduite (2h en boîte automatique) pour l'acquisition
+                      des bases techniques — heures supplémentaires offertes si nécessaire
                     </li>
                     <li>
                       Programme structuré en 4 étapes progressives selon le REMC
@@ -522,12 +523,12 @@ export default function Formations() {
                       Séance de vérifications intérieures/extérieures et
                       premiers secours (2h)
                     </li>
-                    <li>Examens blancs en conditions réelles (4h)</li>
+                    <li>PrépaPermis en conditions réelles (4h)</li>
                   </ul>
                 </div>
 
                 <div className="formation__item">
-                  <h4>Modalités d'évaluation</h4>
+                  <h3>Modalités d'évaluation</h3>
                   <ul>
                     <li>
                       Évaluation de départ (bilan de compétences initial)
@@ -562,23 +563,23 @@ export default function Formations() {
         {/* ═══════════════════════════════════════
             FORMATION 3 : PERMIS B – BOÎTE AUTOMATIQUE
             ═══════════════════════════════════════ */}
-        <section className="section section--white" id="permis-b-bea">
+        <section className="section section--white" id="permis-b-bea" aria-label="Permis B boîte automatique">
           <div className="container">
             <div className="formation fade-in">
               <div className="formation__header">
                 <div className="formation__tag">Formation pratique</div>
                 <h2 className="formation__title">
-                  Permis B – Boîte automatique (BEA)
+                  Permis B – Boîte automatique
                 </h2>
               </div>
 
               <div className="formation__grid">
                 <div className="formation__item">
-                  <h4>Prérequis</h4>
+                  <h3>Prérequis</h3>
                   <ul>
                     <li>Avoir 17 ans révolus minimum</li>
                     <li>
-                      Être titulaire de l'ETG (code) en cours de validité
+                      Avoir obtenu l'examen du code de la route en cours de validité
                     </li>
                     <li>Pièce d'identité en cours de validité</li>
                     <li>
@@ -597,34 +598,33 @@ export default function Formations() {
                 </div>
 
                 <div className="formation__item">
-                  <h4>Objectifs de la formation</h4>
+                  <h3>Objectifs de la formation</h3>
                   <p>
-                    Identiques au permis B BVM, conformément au REMC :
-                    acquisition des 4 compétences globales de conduite. Le
-                    permis obtenu porte la mention restrictive B78 (véhicules à
-                    boîte automatique uniquement).
+                    Identiques au permis B boîte manuelle, conformément au programme
+                    national : acquisition des 4 compétences globales de conduite.
+                    Le permis obtenu est limité aux véhicules à boîte automatique.
                   </p>
                   <p>
-                    Après 3 mois de permis, une formation complémentaire de 7h
-                    permet de lever la restriction et conduire un véhicule à
-                    boîte manuelle.
+                    Après l'obtention du permis, une formation complémentaire de 7h
+                    permet de lever cette restriction et de conduire aussi
+                    en boîte manuelle.
                   </p>
                 </div>
 
                 <div className="formation__item">
-                  <h4>Durée</h4>
+                  <h3>Durée</h3>
                   <p>
                     <strong>13 heures minimum</strong> de conduite obligatoires
                     (dont 10h minimum sur voies ouvertes à la circulation).
                   </p>
                   <p>
                     Des heures supplémentaires sont possibles au tarif unitaire
-                    (45 €/h).
+                    (50 €/h).
                   </p>
                 </div>
 
                 <div className="formation__item">
-                  <h4>Modalités et délais d'accès</h4>
+                  <h3>Modalités et délais d'accès</h3>
                   <p>
                     Inscription en agence. La formation débute par une
                     évaluation de départ.
@@ -636,25 +636,25 @@ export default function Formations() {
                 </div>
 
                 <div className="formation__item">
-                  <h4>Tarifs</h4>
+                  <h3>Tarifs</h3>
                   <p>
                     <strong>
-                      Forfait Pratique BEA 13h : à partir de 840 € TTC
+                      Forfait Pratique Automatique 13h : à partir de 840 € TTC
                     </strong>
                   </p>
                   <p>
-                    Heure supplémentaire : 45 € TTC.{" "}
+                    Heure supplémentaire : 50 € TTC.{" "}
                     <a href="/tarifs">Voir tous les tarifs détaillés →</a>
                   </p>
                 </div>
 
                 <div className="formation__item">
-                  <h4>Contacts et référents</h4>
+                  <h3>Contacts et référents</h3>
                   <ReferentBlock />
                 </div>
 
                 <div className="formation__item">
-                  <h4>Méthodes mobilisées</h4>
+                  <h3>Méthodes mobilisées</h3>
                   <ul>
                     <li>Évaluation de départ</li>
                     <li>
@@ -671,12 +671,12 @@ export default function Formations() {
                       Vérifications intérieures/extérieures et premiers secours
                       (2h)
                     </li>
-                    <li>Examens blancs en conditions réelles (4h)</li>
+                    <li>PrépaPermis en conditions réelles (4h)</li>
                   </ul>
                 </div>
 
                 <div className="formation__item">
-                  <h4>Modalités d'évaluation</h4>
+                  <h3>Modalités d'évaluation</h3>
                   <ul>
                     <li>Évaluation de départ</li>
                     <li>
@@ -685,14 +685,14 @@ export default function Formations() {
                     <li>
                       Validation progressive des 4 compétences du REMC
                     </li>
-                    <li>Examens blancs</li>
+                    <li>PrépaPermis</li>
                     <li>
                       Présentation à l'épreuve pratique sur décision
                       pédagogique
                     </li>
                     <li>
                       <strong>Certification visée :</strong> Permis de conduire
-                      catégorie B mention B78
+                      catégorie B (boîte automatique uniquement)
                     </li>
                   </ul>
                 </div>
@@ -706,7 +706,7 @@ export default function Formations() {
         {/* ═══════════════════════════════════════
             FORMATION 4 : CONDUITE ACCOMPAGNÉE (AAC)
             ═══════════════════════════════════════ */}
-        <section className="section section--light" id="aac">
+        <section className="section section--light" id="aac" aria-label="Conduite accompagnée">
           <div className="container">
             <div className="formation fade-in">
               <div className="formation__header">
@@ -718,15 +718,15 @@ export default function Formations() {
 
               <div className="formation__grid">
                 <div className="formation__item">
-                  <h4>Prérequis</h4>
+                  <h3>Prérequis</h3>
                   <ul>
                     <li>Avoir 15 ans révolus minimum</li>
                     <li>
-                      Être titulaire de l'ETG (code) en cours de validité
+                      Avoir obtenu l'examen du code de la route en cours de validité
                     </li>
                     <li>
                       Avoir effectué la formation initiale pratique en
-                      auto-école (minimum 20h en BVM)
+                      auto-école (minimum 20h en boîte manuelle)
                     </li>
                     <li>
                       Disposer d'un accompagnateur titulaire du permis B depuis
@@ -740,7 +740,7 @@ export default function Formations() {
                 </div>
 
                 <div className="formation__item">
-                  <h4>Objectifs de la formation</h4>
+                  <h3>Objectifs de la formation</h3>
                   <ul>
                     <li>
                       Acquérir une expérience de conduite significative avant
@@ -763,10 +763,10 @@ export default function Formations() {
                 </div>
 
                 <div className="formation__item">
-                  <h4>Durée</h4>
+                  <h3>Durée</h3>
                   <p>
                     <strong>Formation initiale :</strong> minimum 20h de conduite
-                    en auto-école (BVM).
+                    en auto-école (boîte manuelle).
                   </p>
                   <p>
                     <strong>Phase de conduite accompagnée :</strong> minimum 1
@@ -780,9 +780,9 @@ export default function Formations() {
                 </div>
 
                 <div className="formation__item">
-                  <h4>Modalités et délais d'accès</h4>
+                  <h3>Modalités et délais d'accès</h3>
                   <p>
-                    L'AAC s'ajoute à un forfait Pratique BVM. L'option AAC est
+                    La conduite accompagnée s'ajoute à un forfait Pratique Manuelle. L'option est
                     activée après validation de la formation initiale par
                     l'enseignant et le rendez-vous préalable avec
                     l'accompagnateur.
@@ -794,10 +794,10 @@ export default function Formations() {
                 </div>
 
                 <div className="formation__item">
-                  <h4>Tarifs</h4>
+                  <h3>Tarifs</h3>
                   <p>
-                    <strong>Option AAC : 360 € TTC</strong> (à ajouter au
-                    forfait Pratique BVM)
+                    <strong>Option conduite accompagnée : 360 € TTC</strong> (à ajouter au
+                    forfait Pratique Manuelle)
                   </p>
                   <p>
                     Comprend : rendez-vous préalable (2h) + 2 rendez-vous
@@ -809,15 +809,15 @@ export default function Formations() {
                 </div>
 
                 <div className="formation__item">
-                  <h4>Contacts et référents</h4>
+                  <h3>Contacts et référents</h3>
                   <ReferentBlock />
                 </div>
 
                 <div className="formation__item">
-                  <h4>Méthodes mobilisées</h4>
+                  <h3>Méthodes mobilisées</h3>
                   <ul>
                     <li>
-                      Formation initiale identique au permis B BVM (20h
+                      Formation initiale identique au permis B boîte manuelle (20h
                       minimum)
                     </li>
                     <li>
@@ -840,7 +840,7 @@ export default function Formations() {
                 </div>
 
                 <div className="formation__item">
-                  <h4>Modalités d'évaluation</h4>
+                  <h3>Modalités d'évaluation</h3>
                   <ul>
                     <li>
                       Évaluation de la formation initiale (identique au permis
@@ -873,7 +873,7 @@ export default function Formations() {
         {/* ═══════════════════════════════════════
             FORMATION 5 : CONDUITE SUPERVISÉE
             ═══════════════════════════════════════ */}
-        <section className="section section--white" id="supervisee">
+        <section className="section section--white" id="supervisee" aria-label="Conduite supervisée">
           <div className="container">
             <div className="formation fade-in">
               <div className="formation__header">
@@ -885,15 +885,15 @@ export default function Formations() {
 
               <div className="formation__grid">
                 <div className="formation__item">
-                  <h4>Prérequis</h4>
+                  <h3>Prérequis</h3>
                   <ul>
                     <li>Avoir 18 ans révolus minimum</li>
                     <li>
-                      Être titulaire de l'ETG (code) en cours de validité
+                      Avoir obtenu l'examen du code de la route en cours de validité
                     </li>
                     <li>
                       Avoir effectué la formation initiale pratique en
-                      auto-école (minimum 20h en BVM)
+                      auto-école (minimum 20h en boîte manuelle)
                     </li>
                     <li>
                       Disposer d'un accompagnateur titulaire du permis B depuis
@@ -904,7 +904,7 @@ export default function Formations() {
                 </div>
 
                 <div className="formation__item">
-                  <h4>Objectifs de la formation</h4>
+                  <h3>Objectifs de la formation</h3>
                   <ul>
                     <li>
                       Acquérir une expérience complémentaire de conduite avant
@@ -923,10 +923,10 @@ export default function Formations() {
                 </div>
 
                 <div className="formation__item">
-                  <h4>Durée</h4>
+                  <h3>Durée</h3>
                   <p>
                     <strong>Pas de durée minimale</strong> ni de distance
-                    obligatoire (contrairement à l'AAC). La conduite supervisée
+                    obligatoire (contrairement à la conduite accompagnée). La conduite supervisée
                     peut durer de quelques semaines à plusieurs mois selon les
                     besoins de l'élève.
                   </p>
@@ -937,9 +937,9 @@ export default function Formations() {
                 </div>
 
                 <div className="formation__item">
-                  <h4>Modalités et délais d'accès</h4>
+                  <h3>Modalités et délais d'accès</h3>
                   <p>
-                    L'option s'ajoute à un forfait Pratique BVM. Elle est
+                    L'option s'ajoute à un forfait Pratique Manuelle. Elle est
                     activée après validation de la formation initiale par
                     l'enseignant et accord de l'accompagnateur.
                   </p>
@@ -950,10 +950,10 @@ export default function Formations() {
                 </div>
 
                 <div className="formation__item">
-                  <h4>Tarifs</h4>
+                  <h3>Tarifs</h3>
                   <p>
                     <strong>Option Conduite supervisée : 90 € TTC</strong> (à
-                    ajouter au forfait Pratique BVM)
+                    ajouter au forfait Pratique Manuelle)
                   </p>
                   <p>
                     Comprend le rendez-vous préalable de 2h.{" "}
@@ -962,15 +962,15 @@ export default function Formations() {
                 </div>
 
                 <div className="formation__item">
-                  <h4>Contacts et référents</h4>
+                  <h3>Contacts et référents</h3>
                   <ReferentBlock />
                 </div>
 
                 <div className="formation__item">
-                  <h4>Méthodes mobilisées</h4>
+                  <h3>Méthodes mobilisées</h3>
                   <ul>
                     <li>
-                      Formation initiale identique au permis B BVM (20h
+                      Formation initiale identique au permis B boîte manuelle (20h
                       minimum)
                     </li>
                     <li>
@@ -988,7 +988,7 @@ export default function Formations() {
                 </div>
 
                 <div className="formation__item">
-                  <h4>Modalités d'évaluation</h4>
+                  <h3>Modalités d'évaluation</h3>
                   <ul>
                     <li>
                       Évaluation de la formation initiale (identique au permis

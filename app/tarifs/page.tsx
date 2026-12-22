@@ -32,21 +32,21 @@ export default function Tarifs() {
 
       <main>
         {/* EN-TÊTE */}
-        <section className="section section--light" style={{ paddingBottom: "2rem" }}>
+        <section className="section section--light" aria-label="Tarifs" style={{ paddingBottom: "2rem" }}>
           <div className="container">
             <div className="section__heading fade-in">
               <div className="section__eyebrow">Transparence</div>
               <h1 className="section__title">Nos tarifs</h1>
               <p className="section__subtitle">
                 Tous les prix sont indiqués en euros TTC. Tarifs en vigueur au
-                1er janvier 2024.
+                1er janvier 2027.
               </p>
             </div>
           </div>
         </section>
 
         {/* TARIFS UNITAIRES — THÉORIE */}
-        <section className="section section--white" style={{ paddingTop: "2.5rem" }}>
+        <section className="section section--white" aria-label="Tarifs unitaires théorie" style={{ paddingTop: "2.5rem" }}>
           <div className="container">
             <h2 className="tarifs__section-title fade-in">
               Tarifs unitaires — Théorie
@@ -73,7 +73,7 @@ export default function Tarifs() {
                   </tr>
                   <tr>
                     <td>Formation théorique</td>
-                    <td>33 heures</td>
+                    <td>38 heures</td>
                     <td><strong>135,00 €</strong></td>
                   </tr>
                   <tr>
@@ -92,7 +92,7 @@ export default function Tarifs() {
                     <td><strong>60,00 €</strong></td>
                   </tr>
                   <tr>
-                    <td>Frais d'accompagnement ETG</td>
+                    <td>Frais d'accompagnement examen du code</td>
                     <td>—</td>
                     <td><strong>Offert</strong></td>
                   </tr>
@@ -123,7 +123,7 @@ export default function Tarifs() {
                 <tbody>
                   <tr>
                     <td>Évaluation de départ</td>
-                    <td>—</td>
+                    <td>1 heure</td>
                     <td><strong>45,00 €</strong></td>
                   </tr>
                   <tr>
@@ -132,14 +132,14 @@ export default function Tarifs() {
                     <td><strong>25,00 €</strong></td>
                   </tr>
                   <tr>
-                    <td>Leçon de conduite (boîte manuelle BVM)</td>
+                    <td>Leçon de conduite (boîte manuelle)</td>
                     <td>1 heure</td>
-                    <td><strong>45,00 €</strong></td>
+                    <td><strong>50,00 €</strong></td>
                   </tr>
                   <tr>
-                    <td>Leçon de conduite (boîte automatique BEA)</td>
+                    <td>Leçon de conduite (boîte automatique)</td>
                     <td>1 heure</td>
-                    <td><strong>45,00 €</strong></td>
+                    <td><strong>50,00 €</strong></td>
                   </tr>
                   <tr>
                     <td>Vérifications int./ext. et 1ers secours</td>
@@ -147,9 +147,9 @@ export default function Tarifs() {
                     <td><strong>50,00 €</strong></td>
                   </tr>
                   <tr>
-                    <td>Examens blancs</td>
+                    <td>PrépaPermis</td>
                     <td>4 heures</td>
-                    <td><strong>85,00 €</strong></td>
+                    <td><strong>90,00 €</strong></td>
                   </tr>
                   <tr>
                     <td>Rendez-vous préalable</td>
@@ -167,9 +167,9 @@ export default function Tarifs() {
                     <td><strong>120,00 €</strong></td>
                   </tr>
                   <tr>
-                    <td>Accompagnement pratique (BVM / BEA)</td>
+                    <td>Accompagnement pratique (manuelle / automatique)</td>
                     <td>—</td>
-                    <td><strong>45,00 €</strong></td>
+                    <td><strong>50,00 €</strong></td>
                   </tr>
                 </tbody>
               </table>
@@ -178,7 +178,7 @@ export default function Tarifs() {
         </section>
 
         {/* FORFAITS */}
-        <section className="section section--light">
+        <section className="section section--light" aria-label="Forfaits">
           <div className="container">
             <div className="section__heading fade-in">
               <div className="section__eyebrow">Forfaits</div>
@@ -198,10 +198,10 @@ export default function Tarifs() {
                 <ul className="card__list">
                   <li>Inscription</li>
                   <li>Livre de code</li>
-                  <li>Formation théorique (33h)</li>
+                  <li>Formation théorique (38h)</li>
                   <li>Prépacode (accès en ligne)</li>
                   <li>Tests de code</li>
-                  <li>Accompagnement ETG offert</li>
+                  <li>Accompagnement examen du code offert</li>
                   <li>Redevance État</li>
                 </ul>
               </div>
@@ -209,16 +209,16 @@ export default function Tarifs() {
               {/* Forfait Pratique BVM 20h */}
               <div className="card">
                 <div className="card__eyebrow">Boîte manuelle</div>
-                <div className="card__title">Forfait Pratique BVM (20h)</div>
+                <div className="card__title">Forfait Pratique Manuelle (20h)</div>
                 <div className="tarifs__price">
-                  À partir de 1 150 €<span> TTC</span>
+                  À partir de 1 260 €<span> TTC</span>
                 </div>
                 <ul className="card__list">
                   <li>Évaluation de départ</li>
-                  <li>Livret et fiche de suivi</li>
+                  <li>Livret numérique</li>
                   <li>20 leçons de conduite (1h)</li>
                   <li>Vérifications et 1ers secours (2h)</li>
-                  <li>Examens blancs (4h)</li>
+                  <li>PrépaPermis (4h)</li>
                   <li>Accompagnement pratique</li>
                 </ul>
               </div>
@@ -226,16 +226,16 @@ export default function Tarifs() {
               {/* Forfait Pratique BVM 25h */}
               <div className="card">
                 <div className="card__eyebrow">Boîte manuelle</div>
-                <div className="card__title">Forfait Pratique BVM (25h)</div>
+                <div className="card__title">Forfait Pratique Manuelle (25h)</div>
                 <div className="tarifs__price">
-                  À partir de 1 375 €<span> TTC</span>
+                  À partir de 1 510 €<span> TTC</span>
                 </div>
                 <ul className="card__list">
                   <li>Évaluation de départ</li>
-                  <li>Livret et fiche de suivi</li>
+                  <li>Livret numérique</li>
                   <li>25 leçons de conduite (1h)</li>
                   <li>Vérifications et 1ers secours (2h)</li>
-                  <li>Examens blancs (4h)</li>
+                  <li>PrépaPermis (4h)</li>
                   <li>Accompagnement pratique</li>
                 </ul>
               </div>
@@ -243,16 +243,16 @@ export default function Tarifs() {
               {/* Forfait Pratique BEA */}
               <div className="card">
                 <div className="card__eyebrow">Boîte automatique</div>
-                <div className="card__title">Forfait Pratique BEA (13h)</div>
+                <div className="card__title">Forfait Pratique Automatique (13h)</div>
                 <div className="tarifs__price">
-                  À partir de 840 €<span> TTC</span>
+                  À partir de 910 €<span> TTC</span>
                 </div>
                 <ul className="card__list">
                   <li>Évaluation de départ</li>
-                  <li>Livret et fiche de suivi</li>
+                  <li>Livret numérique</li>
                   <li>13 leçons de conduite (1h)</li>
                   <li>Vérifications et 1ers secours (2h)</li>
-                  <li>Examens blancs (4h)</li>
+                  <li>PrépaPermis (4h)</li>
                   <li>Accompagnement pratique</li>
                 </ul>
               </div>
@@ -263,7 +263,7 @@ export default function Tarifs() {
                 <div className="card__title">Conduite supervisée</div>
                 <div className="tarifs__price">90 €<span> TTC</span></div>
                 <p className="card__text">
-                  À ajouter à un forfait Pratique BVM. Inclut le rendez-vous
+                  À ajouter à un forfait Pratique Manuelle. Inclut le rendez-vous
                   préalable de 2 heures.
                 </p>
               </div>
@@ -272,12 +272,25 @@ export default function Tarifs() {
               <div className="card">
                 <div className="card__eyebrow">Option – Dès 15 ans</div>
                 <div className="card__title">
-                  Conduite accompagnée (AAC)
+                  Conduite accompagnée
                 </div>
                 <div className="tarifs__price">360 €<span> TTC</span></div>
                 <p className="card__text">
-                  À ajouter au forfait Pratique BVM. Inclut le rendez-vous
+                  À ajouter au forfait Pratique Manuelle. Inclut le rendez-vous
                   préalable et les 2 rendez-vous pédagogiques.
+                </p>
+              </div>
+
+              {/* Passerelle auto → manuelle */}
+              <div className="card">
+                <div className="card__eyebrow">Formation complémentaire</div>
+                <div className="card__title">
+                  Passerelle auto → manuelle
+                </div>
+                <div className="tarifs__price">375 €<span> TTC</span></div>
+                <p className="card__text">
+                  Formation de 7 heures pour conduire aussi en boîte manuelle
+                  après avoir obtenu le permis sur boîte automatique.
                 </p>
               </div>
             </div>
@@ -285,7 +298,7 @@ export default function Tarifs() {
         </section>
 
         {/* FORFAITS COMBINÉS */}
-        <section className="section section--dark">
+        <section className="section section--dark" aria-label="Forfaits combinés">
           <div className="container">
             <div className="section__heading fade-in">
               <div className="section__eyebrow">Tout compris</div>
@@ -298,12 +311,12 @@ export default function Tarifs() {
             <div className="grid grid--2 fade-in">
               <div className="card">
                 <div className="card__eyebrow">Forfait complet</div>
-                <div className="card__title">Code + Conduite 20h (BVM)</div>
+                <div className="card__title">Code + Conduite 20h (manuelle)</div>
                 <div className="tarifs__price tarifs__price--highlight">
-                  1 495 €<span> TTC</span>
+                  1 605 €<span> TTC</span>
                 </div>
                 <p className="card__text">
-                  Forfait Théorie complet + Forfait Pratique BVM 20 heures.
+                  Forfait Théorie complet + Forfait Pratique Manuelle 20 heures.
                 </p>
                 <a href="/#contact" className="card__cta">
                   Demander un devis <span>→</span>
@@ -312,12 +325,12 @@ export default function Tarifs() {
 
               <div className="card">
                 <div className="card__eyebrow">Forfait complet</div>
-                <div className="card__title">Code + Conduite 25h (BVM)</div>
+                <div className="card__title">Code + Conduite 25h (manuelle)</div>
                 <div className="tarifs__price tarifs__price--highlight">
-                  1 720 €<span> TTC</span>
+                  1 855 €<span> TTC</span>
                 </div>
                 <p className="card__text">
-                  Forfait Théorie complet + Forfait Pratique BVM 25 heures.
+                  Forfait Théorie complet + Forfait Pratique Manuelle 25 heures.
                 </p>
                 <a href="/#contact" className="card__cta">
                   Demander un devis <span>→</span>
@@ -328,7 +341,7 @@ export default function Tarifs() {
         </section>
 
         {/* FINANCEMENT */}
-        <section className="section section--white" id="financement">
+        <section className="section section--white" id="financement" aria-label="Financement">
           <div className="container">
             <div className="section__heading fade-in">
               <div className="section__eyebrow">Aides et financement</div>
@@ -354,7 +367,7 @@ export default function Tarifs() {
                 <ul className="card__list">
                   <li>
                     <strong>Éligibilité :</strong> formation au permis B
-                    (catégorie B, B78) — uniquement la première obtention
+                    (catégorie B, boîte manuelle ou automatique) — uniquement la première obtention
                   </li>
                   <li>
                     <strong>Condition :</strong> l'obtention du permis doit
@@ -483,7 +496,7 @@ export default function Tarifs() {
         </section>
 
         {/* INFORMATIONS COMPLÉMENTAIRES */}
-        <section className="section section--light">
+        <section className="section section--light" aria-label="Informations complémentaires">
           <div className="container" style={{ maxWidth: 720 }}>
             <div className="legal-content fade-in">
               <h2>Informations complémentaires</h2>

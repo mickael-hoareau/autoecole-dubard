@@ -43,7 +43,7 @@ export function ContactSection() {
   }
 
   return (
-    <section className="section section--light" id="contact">
+    <section className="section section--light" id="contact" aria-label="Contact">
       <div className="container">
         <div className="section__heading fade-in">
           <p className="section__eyebrow">Contact</p>
