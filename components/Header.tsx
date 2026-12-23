@@ -63,6 +63,9 @@ export function Header() {
           <a href="#accompagnee" className="nav__link">
             Accompagnée
           </a>
+          <a href="/informations" className="nav__link">
+            Informations
+          </a>
 
           {/* CONTACT MOBILE DANS LE MENU */}
           <div className="nav__mobile-contact">

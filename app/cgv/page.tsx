@@ -42,22 +42,32 @@ export default function CGV() {
 
             <div className="legal-content fade-in">
               <p>
-                <em>En vigueur au 1er mars 2026</em>
+                <em>En vigueur au 1er janvier 2027</em>
               </p>
 
               <h2>1. Identification du prestataire</h2>
               <p>
                 <strong>SARL Permis de Réussir</strong> (Auto-école Dubard)
                 <br />
-                SIRET : 853 866 929 00021
+                SIRET siège : 853 866 929 00021 (Saint-Louis)
+                <br />
+                SIRET : 853 866 929 00039 (La Rivière)
                 <br />
                 Siège social : 59 rue Saint-Louis, 97450 Saint-Louis, La Réunion
                 <br />
-                Téléphone : 0262 26 11 57
+                Agence La Rivière : 142 route de Cilaos, 97421 La Rivière
+                Saint-Louis
+                <br />
+                Téléphone : 0262 26 11 57 (Saint-Louis) – 0262 39 73 22
+                (La Rivière)
                 <br />
                 Email :{" "}
                 <a href="mailto:saintlouis@ecdubard.com">
                   saintlouis@ecdubard.com
+                </a>{" "}
+                –{" "}
+                <a href="mailto:lariviere@ecdubard.com">
+                  lariviere@ecdubard.com
                 </a>
               </p>
 
@@ -257,16 +267,22 @@ export default function CGV() {
                 au tarif unitaire en vigueur.
               </p>
 
-              <h2>12. Garantie financière</h2>
+              <h2>12. Abandon en cours de formation</h2>
               <p>
-                Conformément à la réglementation en vigueur, l'Auto-école Dubard
-                informe ses élèves de l'existence ou de l'absence d'une garantie
-                financière. Les détails relatifs à cette garantie sont
-                mentionnés dans le contrat de formation remis à chaque élève
-                lors de l'inscription.
+                Tout abandon en cours de formation est traité comme une
+                résiliation. Les prestations déjà réalisées sont facturées au
+                tarif unitaire en vigueur et le solde éventuel est remboursé
+                dans un délai de 30 jours.
               </p>
 
-              <h2>13. Protection des données personnelles</h2>
+              <h2>13. Garantie financière</h2>
+              <p>
+                L'Auto-école Dubard bénéficie d'une garantie financière auprès
+                de <strong>MASTER / Mutuelle Centrale de Réassurance</strong>,
+                certificat n° RDI00002303, valable du 22/09/2026 au 21/09/2027.
+              </p>
+
+              <h2>14. Protection des données personnelles</h2>
               <p>
                 Les données personnelles collectées dans le cadre de la
                 formation sont traitées conformément au Règlement Général sur la
@@ -275,13 +291,17 @@ export default function CGV() {
                 <a href="/mentions-legales">politique de confidentialité</a>.
               </p>
 
-              <h2>14. Médiation et règlement des litiges</h2>
+              <h2>15. Médiation et règlement des litiges</h2>
               <p>
                 En cas de litige relatif à l'exécution du contrat, l'élève peut
                 adresser une réclamation écrite à l'Auto-école Dubard par
                 courrier ou par email à{" "}
                 <a href="mailto:saintlouis@ecdubard.com">
                   saintlouis@ecdubard.com
+                </a>{" "}
+                ou{" "}
+                <a href="mailto:lariviere@ecdubard.com">
+                  lariviere@ecdubard.com
                 </a>
                 .
               </p>
@@ -304,19 +324,17 @@ export default function CGV() {
                   www.mediateur-consommation-smp.fr
                 </a>
               </p>
-              <p>
-                Conformément à la réglementation européenne, l'élève peut
-                également utiliser la plateforme de résolution des litiges en
-                ligne.
-              </p>
-
-              <h2>15. Droit applicable</h2>
+              <h2>16. Droit applicable</h2>
               <p>
                 Les présentes Conditions Générales de Vente sont régies par le
                 droit français. En cas de litige, et après tentative de
                 médiation, les tribunaux compétents seront ceux du ressort du
                 siège social de la SARL Permis de Réussir (Saint-Louis, La
                 Réunion).
+              </p>
+
+              <p className="legal-content__date">
+                Mis à jour le 1er janvier 2027.
               </p>
             </div>
           </div>
@@ -332,11 +350,13 @@ export default function CGV() {
                 réservés.
               </div>
               <div className="footer__agrements">
-                Agréments préfectoraux : E 21 974 0023 0 (Saint-Louis) – E 21 974 0024 0 (La Rivière) | NDA : 04 97 35306 97
+                Agréments et déclaration d'activité : E 21 974 0023 0 (Saint-Louis) – E 21 974 0024 0 (La Rivière) | NDA : 04 97 35306 97
               </div>
             </div>
             <div className="footer__links">
               <a href="/">Accueil</a>
+              <a href="/formations">Formations</a>
+              <a href="/informations">Informations</a>
               <a href="/tarifs">Tarifs</a>
               <a href="/mentions-legales">Mentions légales</a>
               <a href="/cgv">CGV</a>

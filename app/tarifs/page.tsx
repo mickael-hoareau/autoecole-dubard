@@ -1,5 +1,20 @@
 // app/tarifs/page.tsx
 import type { Metadata } from "next";
+import {
+  TARIFS_DATE,
+  HEURE_SUPPLEMENTAIRE,
+  UNITAIRES_THEORIE,
+  UNITAIRES_PRATIQUE,
+  FORFAIT_CODE,
+  FORFAIT_MANUELLE_20H,
+  FORFAIT_AUTO_13H,
+  OPTION_SUPERVISEE,
+  OPTION_ACCOMPAGNEE,
+  PASSERELLE,
+  COMBINE_MANUELLE_20H,
+  COMBINE_AUTO_13H,
+  formatPrix,
+} from "@/lib/tarifs";
 
 export const metadata: Metadata = {
   title: "Tarifs – Auto-école Dubard",
@@ -38,8 +53,8 @@ export default function Tarifs() {
               <div className="section__eyebrow">Transparence</div>
               <h1 className="section__title">Nos tarifs</h1>
               <p className="section__subtitle">
-                Tous les prix sont indiqués en euros TTC. Tarifs en vigueur au
-                1er janvier 2027.
+                Tous les prix sont indiqués en euros TTC. Tarifs en vigueur au{" "}
+                {TARIFS_DATE}.
               </p>
             </div>
           </div>
@@ -61,46 +76,19 @@ export default function Tarifs() {
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td>Inscription</td>
-                    <td>—</td>
-                    <td><strong>60,00 €</strong></td>
-                  </tr>
-                  <tr>
-                    <td>Livre de code</td>
-                    <td>—</td>
-                    <td><strong>10,00 €</strong></td>
-                  </tr>
-                  <tr>
-                    <td>Formation théorique (cours + tests en salle)</td>
-                    <td>38 heures</td>
-                    <td><strong>195,00 €</strong></td>
-                  </tr>
-                  <tr>
-                    <td>Prépacode (accès en ligne)</td>
-                    <td>—</td>
-                    <td><strong>40,00 €</strong></td>
-                  </tr>
-                  <tr>
-                    <td>Code mobile</td>
-                    <td>—</td>
-                    <td><strong>10,00 €</strong></td>
-                  </tr>
-                  <tr>
-                    <td>Tests de code en salle / en ligne</td>
-                    <td>—</td>
-                    <td><strong>60,00 €</strong></td>
-                  </tr>
-                  <tr>
-                    <td>Frais d'accompagnement examen du code</td>
-                    <td>—</td>
-                    <td><strong>Offert</strong></td>
-                  </tr>
-                  <tr>
-                    <td>Redevance État (examen du code)</td>
-                    <td>—</td>
-                    <td><strong>30,00 €</strong></td>
-                  </tr>
+                  {UNITAIRES_THEORIE.map((t) => (
+                    <tr key={t.prestation}>
+                      <td>{t.prestation}</td>
+                      <td>{t.duree}</td>
+                      <td>
+                        <strong>
+                          {t.prix !== null
+                            ? `${t.prix.toLocaleString("fr-FR")},00 €`
+                            : t.label}
+                        </strong>
+                      </td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
@@ -121,56 +109,15 @@ export default function Tarifs() {
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td>Évaluation de départ</td>
-                    <td>1 heure</td>
-                    <td><strong>45,00 €</strong></td>
-                  </tr>
-                  <tr>
-                    <td>Livret et fiche de suivi</td>
-                    <td>—</td>
-                    <td><strong>25,00 €</strong></td>
-                  </tr>
-                  <tr>
-                    <td>Leçon de conduite (boîte manuelle)</td>
-                    <td>1 heure</td>
-                    <td><strong>50,00 €</strong></td>
-                  </tr>
-                  <tr>
-                    <td>Leçon de conduite (boîte automatique)</td>
-                    <td>1 heure</td>
-                    <td><strong>50,00 €</strong></td>
-                  </tr>
-                  <tr>
-                    <td>Vérifications int./ext. et 1ers secours</td>
-                    <td>2 heures</td>
-                    <td><strong>50,00 €</strong></td>
-                  </tr>
-                  <tr>
-                    <td>PrépaPermis</td>
-                    <td>4 heures</td>
-                    <td><strong>90,00 €</strong></td>
-                  </tr>
-                  <tr>
-                    <td>Rendez-vous préalable</td>
-                    <td>2 heures</td>
-                    <td><strong>100,00 €</strong></td>
-                  </tr>
-                  <tr>
-                    <td>1er rendez-vous pédagogique</td>
-                    <td>3 heures</td>
-                    <td><strong>130,00 €</strong></td>
-                  </tr>
-                  <tr>
-                    <td>2e rendez-vous pédagogique</td>
-                    <td>3 heures</td>
-                    <td><strong>130,00 €</strong></td>
-                  </tr>
-                  <tr>
-                    <td>Accompagnement pratique (manuelle / automatique)</td>
-                    <td>—</td>
-                    <td><strong>50,00 €</strong></td>
-                  </tr>
+                  {UNITAIRES_PRATIQUE.map((t) => (
+                    <tr key={t.prestation}>
+                      <td>{t.prestation}</td>
+                      <td>{t.duree}</td>
+                      <td>
+                        <strong>{t.prix.toLocaleString("fr-FR")},00 €</strong>
+                      </td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
@@ -185,7 +132,10 @@ export default function Tarifs() {
               <h2 className="section__title">Nos formules</h2>
               <p className="section__subtitle">
                 Des forfaits adaptés à chaque parcours, combinant théorie et
-                pratique.
+                pratique. Chaque forfait correspond au socle minimum légal. Le
+                nombre total d'heures est estimé lors de l'évaluation de départ ;
+                les heures supplémentaires sont facturées à{" "}
+                {formatPrix(HEURE_SUPPLEMENTAIRE)} l'heure.
               </p>
             </div>
 
@@ -193,89 +143,75 @@ export default function Tarifs() {
               {/* Forfait Théorie */}
               <div className="card">
                 <div className="card__eyebrow">Théorie seule</div>
-                <div className="card__title">Forfait Code</div>
-                <div className="tarifs__price">345 €<span> TTC</span></div>
+                <div className="card__title">{FORFAIT_CODE.nom}</div>
+                <div className="tarifs__price">
+                  {formatPrix(FORFAIT_CODE.prix)}<span> TTC</span>
+                </div>
                 <ul className="card__list">
-                  <li>Inscription</li>
-                  <li>Livre de code</li>
-                  <li>Formation théorique (38h)</li>
-                  <li>Prépacode (accès en ligne)</li>
-                  <li>Tests de code</li>
-                  <li>Accompagnement examen du code offert</li>
-                  <li>Redevance État</li>
+                  {FORFAIT_CODE.contenu.map((c) => (
+                    <li key={c}>{c}</li>
+                  ))}
                 </ul>
               </div>
 
               {/* Forfait Pratique BVM 20h */}
               <div className="card">
                 <div className="card__eyebrow">Boîte manuelle</div>
-                <div className="card__title">Forfait Pratique Manuelle (20h)</div>
+                <div className="card__title">{FORFAIT_MANUELLE_20H.nom}</div>
                 <div className="tarifs__price">
-                  À partir de 1 260 €<span> TTC</span>
+                  À partir de {formatPrix(FORFAIT_MANUELLE_20H.prix)}
+                  <span> TTC</span>
                 </div>
                 <ul className="card__list">
-                  <li>Évaluation de départ</li>
-                  <li>Livret numérique</li>
-                  <li>20 leçons de conduite (1h)</li>
-                  <li>Vérifications et 1ers secours (2h)</li>
-                  <li>PrépaPermis (4h)</li>
-                  <li>Accompagnement pratique</li>
+                  {FORFAIT_MANUELLE_20H.contenu.map((c) => (
+                    <li key={c}>{c}</li>
+                  ))}
                 </ul>
               </div>
 
               {/* Forfait Pratique BEA */}
               <div className="card">
                 <div className="card__eyebrow">Boîte automatique</div>
-                <div className="card__title">Forfait Pratique Automatique (13h)</div>
+                <div className="card__title">{FORFAIT_AUTO_13H.nom}</div>
                 <div className="tarifs__price">
-                  À partir de 910 €<span> TTC</span>
+                  À partir de {formatPrix(FORFAIT_AUTO_13H.prix)}
+                  <span> TTC</span>
                 </div>
                 <ul className="card__list">
-                  <li>Évaluation de départ</li>
-                  <li>Livret numérique</li>
-                  <li>13 leçons de conduite (1h)</li>
-                  <li>Vérifications et 1ers secours (2h)</li>
-                  <li>PrépaPermis (4h)</li>
-                  <li>Accompagnement pratique</li>
+                  {FORFAIT_AUTO_13H.contenu.map((c) => (
+                    <li key={c}>{c}</li>
+                  ))}
                 </ul>
               </div>
 
               {/* Conduite supervisée */}
               <div className="card">
                 <div className="card__eyebrow">Option</div>
-                <div className="card__title">Conduite supervisée</div>
-                <div className="tarifs__price">100 €<span> TTC</span></div>
-                <p className="card__text">
-                  À ajouter à un forfait Pratique (manuelle ou automatique).
-                  Inclut le rendez-vous préalable de 2 heures et la plaque CA.
-                </p>
+                <div className="card__title">{OPTION_SUPERVISEE.nom}</div>
+                <div className="tarifs__price">
+                  {formatPrix(OPTION_SUPERVISEE.prix)}<span> TTC</span>
+                </div>
+                <p className="card__text">{OPTION_SUPERVISEE.description}</p>
               </div>
 
               {/* AAC */}
               <div className="card">
                 <div className="card__eyebrow">Option – Dès 15 ans</div>
-                <div className="card__title">
-                  Conduite accompagnée
+                <div className="card__title">{OPTION_ACCOMPAGNEE.nom}</div>
+                <div className="tarifs__price">
+                  {formatPrix(OPTION_ACCOMPAGNEE.prix)}<span> TTC</span>
                 </div>
-                <div className="tarifs__price">360 €<span> TTC</span></div>
-                <p className="card__text">
-                  À ajouter à un forfait Pratique (manuelle ou automatique).
-                  Inclut le rendez-vous préalable, les 2 rendez-vous
-                  pédagogiques et la plaque CA.
-                </p>
+                <p className="card__text">{OPTION_ACCOMPAGNEE.description}</p>
               </div>
 
               {/* Passerelle auto → manuelle */}
               <div className="card">
                 <div className="card__eyebrow">Formation complémentaire</div>
-                <div className="card__title">
-                  Passerelle auto → manuelle
+                <div className="card__title">{PASSERELLE.nom}</div>
+                <div className="tarifs__price">
+                  {formatPrix(PASSERELLE.prix)}<span> TTC</span>
                 </div>
-                <div className="tarifs__price">375 €<span> TTC</span></div>
-                <p className="card__text">
-                  Formation de 7 heures pour conduire aussi en boîte manuelle
-                  après avoir obtenu le permis sur boîte automatique.
-                </p>
+                <p className="card__text">{PASSERELLE.description}</p>
               </div>
             </div>
           </div>
@@ -295,13 +231,11 @@ export default function Tarifs() {
             <div className="grid grid--2 fade-in">
               <div className="card">
                 <div className="card__eyebrow">Forfait complet</div>
-                <div className="card__title">Code + Conduite 20h (manuelle)</div>
+                <div className="card__title">{COMBINE_MANUELLE_20H.nom}</div>
                 <div className="tarifs__price tarifs__price--highlight">
-                  1 605 €<span> TTC</span>
+                  {formatPrix(COMBINE_MANUELLE_20H.prix)}<span> TTC</span>
                 </div>
-                <p className="card__text">
-                  Forfait Théorie complet + Forfait Pratique Manuelle 20 heures.
-                </p>
+                <p className="card__text">{COMBINE_MANUELLE_20H.description}</p>
                 <a href="/#contact" className="card__cta">
                   Demander un devis <span>→</span>
                 </a>
@@ -309,13 +243,11 @@ export default function Tarifs() {
 
               <div className="card">
                 <div className="card__eyebrow">Forfait complet</div>
-                <div className="card__title">Code + Conduite 13h (automatique)</div>
+                <div className="card__title">{COMBINE_AUTO_13H.nom}</div>
                 <div className="tarifs__price tarifs__price--highlight">
-                  1 255 €<span> TTC</span>
+                  {formatPrix(COMBINE_AUTO_13H.prix)}<span> TTC</span>
                 </div>
-                <p className="card__text">
-                  Forfait Théorie complet + Forfait Pratique Automatique 13 heures.
-                </p>
+                <p className="card__text">{COMBINE_AUTO_13H.description}</p>
                 <a href="/#contact" className="card__cta">
                   Demander un devis <span>→</span>
                 </a>
@@ -331,8 +263,9 @@ export default function Tarifs() {
               <div className="section__eyebrow">Aides et financement</div>
               <h2 className="section__title">Comment financer votre permis ?</h2>
               <p className="section__subtitle">
-                Notre certification Qualiopi vous permet d'accéder à de
-                nombreux dispositifs de financement publics ou mutualisés.
+                Notre certification Qualiopi (agence de Saint-Louis) vous permet
+                d'accéder à de nombreux dispositifs de financement publics ou
+                mutualisés.
               </p>
             </div>
 
@@ -375,6 +308,10 @@ export default function Tarifs() {
                     et recherchez notre auto-école
                   </li>
                 </ul>
+                <p className="card__text" style={{ marginTop: "0.75rem", fontSize: "0.85rem", opacity: 0.8 }}>
+                  Éligibilité CPF : agence de Saint-Louis uniquement
+                  (certification Qualiopi).
+                </p>
               </div>
 
               <div className="card--soft">
@@ -469,7 +406,8 @@ export default function Tarifs() {
                 <strong>Besoin d'aide pour votre dossier de financement ?</strong>{" "}
                 Notre équipe vous accompagne dans les démarches administratives
                 pour mobiliser vos droits. Contactez-nous au{" "}
-                <strong>0262 26 11 57</strong> ou par email à{" "}
+                <strong>0262 26 11 57</strong> (Saint-Louis) ou au{" "}
+                <strong>0262 39 73 22</strong> (La Rivière), ou par email à{" "}
                 <a href="mailto:saintlouis@ecdubard.com">
                   saintlouis@ecdubard.com
                 </a>
@@ -496,9 +434,11 @@ export default function Tarifs() {
                 vigueur.
               </p>
               <p>
-                Pour toute question ou demande de devis personnalisé, n'hésitez
-                pas à{" "}
-                <a href="/#contact">nous contacter</a>.
+                Pour toute question ou demande de devis personnalisé,{" "}
+                <a href="/#contact">contactez-nous</a>.
+              </p>
+              <p className="legal-content__date">
+                Mis à jour le {TARIFS_DATE}.
               </p>
             </div>
           </div>
@@ -514,11 +454,13 @@ export default function Tarifs() {
                 réservés.
               </div>
               <div className="footer__agrements">
-                Agréments préfectoraux : E 21 974 0023 0 (Saint-Louis) – E 21 974 0024 0 (La Rivière) | NDA : 04 97 35306 97
+                Agréments et déclaration d'activité : E 21 974 0023 0 (Saint-Louis) – E 21 974 0024 0 (La Rivière) | NDA : 04 97 35306 97
               </div>
             </div>
             <div className="footer__links">
               <a href="/">Accueil</a>
+              <a href="/formations">Formations</a>
+              <a href="/informations">Informations</a>
               <a href="/tarifs">Tarifs</a>
               <a href="/mentions-legales">Mentions légales</a>
               <a href="/cgv">CGV</a>

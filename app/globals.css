@@ -2326,6 +2326,39 @@
       text-decoration: underline;
     }
 
+    .reclamation__form {
+      margin-top: 1.5rem;
+    }
+
+    .reclamation__form select {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--ink-border);
+      border-radius: 0.5rem;
+      font-size: 0.95rem;
+      background: var(--color-bg);
+      color: var(--color-text);
+      appearance: none;
+    }
+
+    .reclamation__success {
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      background: #d4edda;
+      color: #155724;
+      border-radius: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    .reclamation__error {
+      margin-top: 1rem;
+      padding: 0.75rem 1rem;
+      background: #f8d7da;
+      color: #721c24;
+      border-radius: 0.5rem;
+      font-size: 0.95rem;
+    }
+
     @media (max-width: 768px) {
       .reclamation__channels {
         grid-template-columns: minmax(0, 1fr);
@@ -3564,3 +3597,32 @@
         height: 6px;
       }
     }
+
+/* ─── Date de mise à jour ─── */
+
+.legal-content__date {
+  margin-top: 2rem;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+/* ─── Impression ─── */
+
+@media print {
+  .header,
+  .footer,
+  .nav__cta {
+    display: none !important;
+  }
+
+  .section {
+    padding: 1rem 0 !important;
+  }
+
+  .legal-content__date {
+    margin-top: 2rem;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+}

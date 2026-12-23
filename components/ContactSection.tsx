@@ -192,7 +192,11 @@ export function ContactSection() {
           <div className="contact-info fade-in fade-in--delayed">
             <div className="contact-info__item">
               <p className="contact-info__label">Téléphone</p>
-              <p>0262 26 11 57 (appel &amp; WhatsApp)</p>
+              <p>
+                <strong>Saint-Louis :</strong> 0262 26 11 57 (appel &amp; WhatsApp)
+                <br />
+                <strong>La Rivière :</strong> 0262 39 73 22
+              </p>
             </div>
 
             <div className="contact-info__item">

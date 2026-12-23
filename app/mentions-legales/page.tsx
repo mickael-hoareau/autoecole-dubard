@@ -45,13 +45,34 @@ export default function MentionsLegales() {
               <p>
                 <strong>SARL Permis de Réussir</strong> (Auto-école Dubard)
                 <br />
-                SIRET : 853 866 929 00021
+                Capital social : 211 €
+                <br />
+                RCS : Saint-Pierre de la Réunion – 853 866 929
+                <br />
+                TVA intracommunautaire : FR64853866929
+                <br />
+                SIRET siège : 853 866 929 00021 (Saint-Louis)
+                <br />
+                SIRET : 853 866 929 00039 (La Rivière)
+                <br />
+                Co-gérants : Marie DUBARD et Mickael HOAREAU
                 <br />
                 Siège social : 59 rue Saint-Louis, 97450 Saint-Louis, La Réunion
                 <br />
-                Téléphone : 0262 26 11 57
+                Agence La Rivière : 142 route de Cilaos, 97421 La Rivière
+                Saint-Louis
                 <br />
-                Email : saintlouis@ecdubard.com
+                Téléphone : 0262 26 11 57 (Saint-Louis) – 0262 39 73 22
+                (La Rivière)
+                <br />
+                Email :{" "}
+                <a href="mailto:saintlouis@ecdubard.com">
+                  saintlouis@ecdubard.com
+                </a>{" "}
+                –{" "}
+                <a href="mailto:lariviere@ecdubard.com">
+                  lariviere@ecdubard.com
+                </a>
               </p>
               <p>
                 <strong>Agréments préfectoraux d'enseignement de la conduite :</strong>
@@ -88,6 +109,11 @@ export default function MentionsLegales() {
                   vercel.com
                 </a>
               </p>
+              <p>
+                L'hébergeur est situé aux États-Unis. Le transfert de données
+                est encadré par le Data Privacy Framework (DPF) UE-États-Unis,
+                dont Vercel Inc. est un participant certifié.
+              </p>
 
               <h2>4. Propriété intellectuelle</h2>
               <p>
@@ -117,8 +143,19 @@ export default function MentionsLegales() {
                 droits, vous pouvez nous contacter à l'adresse :{" "}
                 <a href="mailto:saintlouis@ecdubard.com">
                   saintlouis@ecdubard.com
+                </a>{" "}
+                ou{" "}
+                <a href="mailto:lariviere@ecdubard.com">
+                  lariviere@ecdubard.com
                 </a>
                 .
+              </p>
+              <p>
+                <strong>Durée de conservation :</strong> les données collectées
+                via le formulaire de contact sont conservées pendant une durée
+                maximale de 3 ans après le dernier contact. Les données liées
+                aux contrats de formation sont conservées conformément aux
+                obligations légales.
               </p>
 
               <h2>6. Cookies</h2>
@@ -186,6 +223,10 @@ export default function MentionsLegales() {
                 les tribunaux compétents seront ceux du ressort du siège social
                 de la SARL Permis de Réussir.
               </p>
+
+              <p className="legal-content__date">
+                Mis à jour le 1er janvier 2027.
+              </p>
             </div>
           </div>
         </section>
@@ -200,11 +241,13 @@ export default function MentionsLegales() {
                 réservés.
               </div>
               <div className="footer__agrements">
-                Agréments préfectoraux : E 21 974 0023 0 (Saint-Louis) – E 21 974 0024 0 (La Rivière) | NDA : 04 97 35306 97
+                Agréments et déclaration d'activité : E 21 974 0023 0 (Saint-Louis) – E 21 974 0024 0 (La Rivière) | NDA : 04 97 35306 97
               </div>
             </div>
             <div className="footer__links">
               <a href="/">Accueil</a>
+              <a href="/formations">Formations</a>
+              <a href="/informations">Informations</a>
               <a href="/tarifs">Tarifs</a>
               <a href="/mentions-legales">Mentions légales</a>
               <a href="/cgv">CGV</a>

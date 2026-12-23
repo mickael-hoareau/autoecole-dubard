@@ -462,7 +462,7 @@ export default async function HomePage() {
         </div>
         <div>© {new Date().getFullYear()} Auto-école Dubard – Tous droits réservés.</div>
         <div className="footer__agrements">
-          Agréments préfectoraux : E 21 974 0023 0 (Saint-Louis) – E 21 974 0024 0 (La Rivière) | NDA : 04 97 35306 97
+          Agréments et déclaration d'activité : E 21 974 0023 0 (Saint-Louis) – E 21 974 0024 0 (La Rivière) | NDA : 04 97 35306 97
         </div>
       </div>
       <nav className="footer__links" aria-label="Liens du pied de page">
@@ -471,6 +471,7 @@ export default async function HomePage() {
         <a href="#permis-b">Permis B</a>
         <a href="#contact">Contact</a>
         <a href="/formations">Formations</a>
+        <a href="/informations">Informations</a>
         <a href="/tarifs">Tarifs</a>
         <a href="/mentions-legales">Mentions légales</a>
         <a href="/cgv">CGV</a>

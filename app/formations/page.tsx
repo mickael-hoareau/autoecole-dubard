@@ -1,5 +1,16 @@
 // app/formations/page.tsx
 import type { Metadata } from "next";
+import {
+  FORFAIT_CODE,
+  FORFAIT_MANUELLE_20H,
+  FORFAIT_AUTO_13H,
+  OPTION_ACCOMPAGNEE,
+  OPTION_SUPERVISEE,
+  COMBINE_MANUELLE_20H,
+  COMBINE_AUTO_13H,
+  HEURE_SUPPLEMENTAIRE,
+  formatPrix,
+} from "@/lib/tarifs";
 
 export const metadata: Metadata = {
   title: "Nos formations – Auto-école Dubard",
@@ -7,16 +18,16 @@ export const metadata: Metadata = {
     "Programmes détaillés de nos formations : code de la route, permis B boîte manuelle et automatique, conduite accompagnée (AAC) et supervisée. Éligible CPF.",
 };
 
-/* ─── Bloc réutilisable : les 3 référents ─── */
+/* ─── Bloc réutilisable : les référents ─── */
 function ReferentBlock() {
   return (
     <div className="formation__referents">
       <div className="formation__referent">
-        <span className="formation__referent-role">Référent pédagogique</span>
-        <span>Mickael HOAREAU</span>
+        <span className="formation__referent-role">Référente pédagogique</span>
+        <span>Marie DUBARD</span>
       </div>
       <div className="formation__referent">
-        <span className="formation__referent-role">Référent qualité</span>
+        <span className="formation__referent-role">Référent qualité et réclamations</span>
         <span>Mickael HOAREAU</span>
       </div>
       <div className="formation__referent">
@@ -24,10 +35,17 @@ function ReferentBlock() {
         <span>Mickael HOAREAU</span>
       </div>
       <div className="formation__referent">
-        <span className="formation__referent-role">Contact</span>
+        <span className="formation__referent-role">Saint-Louis</span>
         <span>
           0262 26 11 57 –{" "}
           <a href="mailto:saintlouis@ecdubard.com">saintlouis@ecdubard.com</a>
+        </span>
+      </div>
+      <div className="formation__referent">
+        <span className="formation__referent-role">La Rivière</span>
+        <span>
+          0262 39 73 22 –{" "}
+          <a href="mailto:lariviere@ecdubard.com">lariviere@ecdubard.com</a>
         </span>
       </div>
     </div>
@@ -224,7 +242,7 @@ export default function Formations() {
                 <strong>Enquête de satisfaction :</strong> à l'issue de chaque
                 formation, un questionnaire de satisfaction est remis à l'élève.
                 Les résultats sont analysés pour améliorer continuellement nos
-                prestations.
+                prestations. Bilan détaillé disponible sur demande à l'accueil.
               </p>
             </div>
           </div>
@@ -244,6 +262,11 @@ export default function Formations() {
               </div>
 
               <div className="formation__grid">
+                <div className="formation__item">
+                  <h3>Public</h3>
+                  <p>Dès 15 ans.</p>
+                </div>
+
                 <div className="formation__item">
                   <h3>Prérequis</h3>
                   <ul>
@@ -290,21 +313,24 @@ export default function Formations() {
                 <div className="formation__item">
                   <h3>Modalités et délais d'accès</h3>
                   <p>
-                    Inscription en agence ou par téléphone au 0262 26 11 57.
+                    Inscription en agence ou par téléphone au 0262 26 11 57
+                    (Saint-Louis) ou au 0262 39 73 22 (La Rivière).
                     L'accès à la formation est conditionné à la constitution du
                     dossier complet et au versement du premier règlement.
                   </p>
                   <p>
-                    <strong>Délai d'accès :</strong> variable selon les sessions
+                    <strong>Délai d'accès :</strong> selon les sessions
                     programmées et les places disponibles. Prochaines sessions
-                    communiquées sur demande.
+                    affichées sur <a href="/#code">la page d'accueil</a>.
                   </p>
                 </div>
 
                 <div className="formation__item">
                   <h3>Tarifs</h3>
                   <p>
-                    <strong>Forfait Code : 345 € TTC</strong>
+                    <strong>
+                      {FORFAIT_CODE.nom} : {formatPrix(FORFAIT_CODE.prix)} TTC
+                    </strong>
                   </p>
                   <p>
                     Comprend : inscription, livre de code, formation théorique
@@ -390,6 +416,11 @@ export default function Formations() {
 
               <div className="formation__grid">
                 <div className="formation__item">
+                  <h3>Public</h3>
+                  <p>Dès 17 ans (formation classique) ou dès 15 ans en conduite accompagnée.</p>
+                </div>
+
+                <div className="formation__item">
                   <h3>Prérequis</h3>
                   <ul>
                     <li>Avoir 17 ans révolus minimum</li>
@@ -445,11 +476,10 @@ export default function Formations() {
                   <p>
                     <strong>20 heures minimum</strong> de conduite obligatoires
                     (dont 15h minimum sur voies ouvertes à la circulation).
-                  </p>
-                  <p>
-                    Forfait 25h disponible pour une formation plus approfondie.
-                    Des heures supplémentaires sont possibles au tarif unitaire
-                    (50 €/h).
+                    Ce volume correspond au socle minimum légal. Le nombre total
+                    d'heures est estimé lors de l'évaluation de départ ; les
+                    heures supplémentaires sont facturées à{" "}
+                    {formatPrix(HEURE_SUPPLEMENTAIRE)}/h.
                   </p>
                 </div>
 
@@ -461,33 +491,31 @@ export default function Formations() {
                     prévisionnel d'heures de conduite.
                   </p>
                   <p>
-                    <strong>Délai d'accès :</strong> variable selon les
-                    disponibilités et le planning. Les leçons de conduite sont
-                    programmées en fonction de l'emploi du temps de l'élève et
-                    des enseignants.
+                    <strong>Évaluation de départ :</strong> sous 15 jours après
+                    la prise de contact.
+                  </p>
+                  <p>
+                    <strong>Première leçon de conduite :</strong> en moyenne
+                    sous 4 semaines après la signature du contrat.
                   </p>
                 </div>
 
                 <div className="formation__item">
                   <h3>Tarifs</h3>
                   <p>
-                    <strong>Forfait Pratique Manuelle 20h : à partir de 1 150 € TTC</strong>
-                  </p>
-                  <p>
-                    <strong>Forfait Pratique Manuelle 25h : à partir de 1 375 € TTC</strong>
-                  </p>
-                  <p>
                     <strong>
-                      Forfait complet Code + Conduite 20h : 1 495 € TTC
+                      {FORFAIT_MANUELLE_20H.nom} : à partir de{" "}
+                      {formatPrix(FORFAIT_MANUELLE_20H.prix)} TTC
                     </strong>
                   </p>
                   <p>
                     <strong>
-                      Forfait complet Code + Conduite 25h : 1 720 € TTC
+                      {COMBINE_MANUELLE_20H.nom} :{" "}
+                      {formatPrix(COMBINE_MANUELLE_20H.prix)} TTC
                     </strong>
                   </p>
                   <p>
-                    Heure supplémentaire : 50 € TTC.{" "}
+                    Heure supplémentaire : {formatPrix(HEURE_SUPPLEMENTAIRE)} TTC.{" "}
                     <a href="/tarifs">Voir tous les tarifs détaillés →</a>
                   </p>
                 </div>
@@ -575,6 +603,11 @@ export default function Formations() {
 
               <div className="formation__grid">
                 <div className="formation__item">
+                  <h3>Public</h3>
+                  <p>Dès 17 ans (formation classique) ou dès 15 ans en conduite accompagnée.</p>
+                </div>
+
+                <div className="formation__item">
                   <h3>Prérequis</h3>
                   <ul>
                     <li>Avoir 17 ans révolus minimum</li>
@@ -616,10 +649,10 @@ export default function Formations() {
                   <p>
                     <strong>13 heures minimum</strong> de conduite obligatoires
                     (dont 10h minimum sur voies ouvertes à la circulation).
-                  </p>
-                  <p>
-                    Des heures supplémentaires sont possibles au tarif unitaire
-                    (50 €/h).
+                    Ce volume correspond au socle minimum légal. Le nombre total
+                    d'heures est estimé lors de l'évaluation de départ ; les
+                    heures supplémentaires sont facturées à{" "}
+                    {formatPrix(HEURE_SUPPLEMENTAIRE)}/h.
                   </p>
                 </div>
 
@@ -630,8 +663,12 @@ export default function Formations() {
                     évaluation de départ.
                   </p>
                   <p>
-                    <strong>Délai d'accès :</strong> variable selon les
-                    disponibilités et le planning.
+                    <strong>Évaluation de départ :</strong> sous 15 jours après
+                    la prise de contact.
+                  </p>
+                  <p>
+                    <strong>Première leçon de conduite :</strong> en moyenne
+                    sous 4 semaines après la signature du contrat.
                   </p>
                 </div>
 
@@ -639,11 +676,18 @@ export default function Formations() {
                   <h3>Tarifs</h3>
                   <p>
                     <strong>
-                      Forfait Pratique Automatique 13h : à partir de 840 € TTC
+                      {FORFAIT_AUTO_13H.nom} : à partir de{" "}
+                      {formatPrix(FORFAIT_AUTO_13H.prix)} TTC
                     </strong>
                   </p>
                   <p>
-                    Heure supplémentaire : 50 € TTC.{" "}
+                    <strong>
+                      {COMBINE_AUTO_13H.nom} :{" "}
+                      {formatPrix(COMBINE_AUTO_13H.prix)} TTC
+                    </strong>
+                  </p>
+                  <p>
+                    Heure supplémentaire : {formatPrix(HEURE_SUPPLEMENTAIRE)} TTC.{" "}
                     <a href="/tarifs">Voir tous les tarifs détaillés →</a>
                   </p>
                 </div>
@@ -718,6 +762,11 @@ export default function Formations() {
 
               <div className="formation__grid">
                 <div className="formation__item">
+                  <h3>Public</h3>
+                  <p>Dès 15 ans en conduite accompagnée.</p>
+                </div>
+
+                <div className="formation__item">
                   <h3>Prérequis</h3>
                   <ul>
                     <li>Avoir 15 ans révolus minimum</li>
@@ -726,7 +775,7 @@ export default function Formations() {
                     </li>
                     <li>
                       Avoir effectué la formation initiale pratique en
-                      auto-école (minimum 20h en boîte manuelle)
+                      auto-école (minimum 20h en boîte manuelle ou 13h en boîte automatique)
                     </li>
                     <li>
                       Disposer d'un accompagnateur titulaire du permis B depuis
@@ -766,7 +815,7 @@ export default function Formations() {
                   <h3>Durée</h3>
                   <p>
                     <strong>Formation initiale :</strong> minimum 20h de conduite
-                    en auto-école (boîte manuelle).
+                    en auto-école (boîte manuelle) ou 13h (boîte automatique).
                   </p>
                   <p>
                     <strong>Phase de conduite accompagnée :</strong> minimum 1
@@ -782,7 +831,8 @@ export default function Formations() {
                 <div className="formation__item">
                   <h3>Modalités et délais d'accès</h3>
                   <p>
-                    La conduite accompagnée s'ajoute à un forfait Pratique Manuelle. L'option est
+                    La conduite accompagnée s'ajoute à un forfait Pratique
+                    (manuelle ou automatique). L'option est
                     activée après validation de la formation initiale par
                     l'enseignant et le rendez-vous préalable avec
                     l'accompagnateur.
@@ -791,17 +841,25 @@ export default function Formations() {
                     <strong>Délai d'accès :</strong> variable selon l'avancement
                     de la formation initiale.
                   </p>
+                  <p>
+                    Si vous renoncez à la conduite accompagnée avant l'examen,
+                    vous êtes présenté en formation classique et la période
+                    probatoire reste de 3 ans.
+                  </p>
                 </div>
 
                 <div className="formation__item">
                   <h3>Tarifs</h3>
                   <p>
-                    <strong>Option conduite accompagnée : 360 € TTC</strong> (à ajouter au
-                    forfait Pratique Manuelle)
+                    <strong>
+                      Option conduite accompagnée :{" "}
+                      {formatPrix(OPTION_ACCOMPAGNEE.prix)} TTC
+                    </strong>{" "}
+                    (à ajouter au forfait Pratique, manuelle ou automatique)
                   </p>
                   <p>
                     Comprend : rendez-vous préalable (2h) + 2 rendez-vous
-                    pédagogiques obligatoires (3h chacun).
+                    pédagogiques obligatoires (3h chacun) + plaque CA.
                   </p>
                   <p>
                     <a href="/tarifs">Voir tous les tarifs détaillés →</a>
@@ -817,8 +875,8 @@ export default function Formations() {
                   <h3>Méthodes mobilisées</h3>
                   <ul>
                     <li>
-                      Formation initiale identique au permis B boîte manuelle (20h
-                      minimum)
+                      Formation initiale identique au permis B (20h minimum en
+                      boîte manuelle ou 13h en boîte automatique)
                     </li>
                     <li>
                       Rendez-vous préalable (2h) : conseils à l'accompagnateur,
@@ -885,6 +943,11 @@ export default function Formations() {
 
               <div className="formation__grid">
                 <div className="formation__item">
+                  <h3>Public</h3>
+                  <p>Dès 18 ans.</p>
+                </div>
+
+                <div className="formation__item">
                   <h3>Prérequis</h3>
                   <ul>
                     <li>Avoir 18 ans révolus minimum</li>
@@ -893,7 +956,7 @@ export default function Formations() {
                     </li>
                     <li>
                       Avoir effectué la formation initiale pratique en
-                      auto-école (minimum 20h en boîte manuelle)
+                      auto-école (minimum 20h en boîte manuelle ou 13h en boîte automatique)
                     </li>
                     <li>
                       Disposer d'un accompagnateur titulaire du permis B depuis
@@ -939,9 +1002,10 @@ export default function Formations() {
                 <div className="formation__item">
                   <h3>Modalités et délais d'accès</h3>
                   <p>
-                    L'option s'ajoute à un forfait Pratique Manuelle. Elle est
-                    activée après validation de la formation initiale par
-                    l'enseignant et accord de l'accompagnateur.
+                    L'option s'ajoute à un forfait Pratique (manuelle ou
+                    automatique). Elle est activée après validation de la
+                    formation initiale par l'enseignant et accord de
+                    l'accompagnateur.
                   </p>
                   <p>
                     <strong>Délai d'accès :</strong> variable selon l'avancement
@@ -952,11 +1016,14 @@ export default function Formations() {
                 <div className="formation__item">
                   <h3>Tarifs</h3>
                   <p>
-                    <strong>Option Conduite supervisée : 90 € TTC</strong> (à
-                    ajouter au forfait Pratique Manuelle)
+                    <strong>
+                      Option Conduite supervisée :{" "}
+                      {formatPrix(OPTION_SUPERVISEE.prix)} TTC
+                    </strong>{" "}
+                    (à ajouter au forfait Pratique, manuelle ou automatique)
                   </p>
                   <p>
-                    Comprend le rendez-vous préalable de 2h.{" "}
+                    Comprend le rendez-vous préalable de 2h et la plaque CA.{" "}
                     <a href="/tarifs">Voir tous les tarifs détaillés →</a>
                   </p>
                 </div>
@@ -970,8 +1037,8 @@ export default function Formations() {
                   <h3>Méthodes mobilisées</h3>
                   <ul>
                     <li>
-                      Formation initiale identique au permis B boîte manuelle (20h
-                      minimum)
+                      Formation initiale identique au permis B (20h minimum en
+                      boîte manuelle ou 13h en boîte automatique)
                     </li>
                     <li>
                       Rendez-vous préalable (2h) : conseils à l'accompagnateur,
@@ -1026,12 +1093,13 @@ export default function Formations() {
                 réservés.
               </div>
               <div className="footer__agrements">
-                Agréments préfectoraux : E 21 974 0023 0 (Saint-Louis) – E 21 974 0024 0 (La Rivière) | NDA : 04 97 35306 97
+                Agréments et déclaration d'activité : E 21 974 0023 0 (Saint-Louis) – E 21 974 0024 0 (La Rivière) | NDA : 04 97 35306 97
               </div>
             </div>
             <div className="footer__links">
               <a href="/">Accueil</a>
               <a href="/formations">Formations</a>
+              <a href="/informations">Informations</a>
               <a href="/tarifs">Tarifs</a>
               <a href="/mentions-legales">Mentions légales</a>
               <a href="/cgv">CGV</a>
