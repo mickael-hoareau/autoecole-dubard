@@ -223,23 +223,6 @@ export default function Tarifs() {
                 </ul>
               </div>
 
-              {/* Forfait Pratique BVM 25h */}
-              <div className="card">
-                <div className="card__eyebrow">Boîte manuelle</div>
-                <div className="card__title">Forfait Pratique Manuelle (25h)</div>
-                <div className="tarifs__price">
-                  À partir de 1 510 €<span> TTC</span>
-                </div>
-                <ul className="card__list">
-                  <li>Évaluation de départ</li>
-                  <li>Livret numérique</li>
-                  <li>25 leçons de conduite (1h)</li>
-                  <li>Vérifications et 1ers secours (2h)</li>
-                  <li>PrépaPermis (4h)</li>
-                  <li>Accompagnement pratique</li>
-                </ul>
-              </div>
-
               {/* Forfait Pratique BEA */}
               <div className="card">
                 <div className="card__eyebrow">Boîte automatique</div>
@@ -263,8 +246,8 @@ export default function Tarifs() {
                 <div className="card__title">Conduite supervisée</div>
                 <div className="tarifs__price">100 €<span> TTC</span></div>
                 <p className="card__text">
-                  À ajouter à un forfait Pratique Manuelle. Inclut le rendez-vous
-                  préalable de 2 heures.
+                  À ajouter à un forfait Pratique (manuelle ou automatique).
+                  Inclut le rendez-vous préalable de 2 heures et la plaque CA.
                 </p>
               </div>
 
@@ -276,8 +259,9 @@ export default function Tarifs() {
                 </div>
                 <div className="tarifs__price">360 €<span> TTC</span></div>
                 <p className="card__text">
-                  À ajouter au forfait Pratique Manuelle. Inclut le rendez-vous
-                  préalable et les 2 rendez-vous pédagogiques.
+                  À ajouter à un forfait Pratique (manuelle ou automatique).
+                  Inclut le rendez-vous préalable, les 2 rendez-vous
+                  pédagogiques et la plaque CA.
                 </p>
               </div>
 
@@ -325,12 +309,12 @@ export default function Tarifs() {
 
               <div className="card">
                 <div className="card__eyebrow">Forfait complet</div>
-                <div className="card__title">Code + Conduite 25h (manuelle)</div>
+                <div className="card__title">Code + Conduite 13h (automatique)</div>
                 <div className="tarifs__price tarifs__price--highlight">
-                  1 855 €<span> TTC</span>
+                  1 255 €<span> TTC</span>
                 </div>
                 <p className="card__text">
-                  Forfait Théorie complet + Forfait Pratique Manuelle 25 heures.
+                  Forfait Théorie complet + Forfait Pratique Automatique 13 heures.
                 </p>
                 <a href="/#contact" className="card__cta">
                   Demander un devis <span>→</span>
